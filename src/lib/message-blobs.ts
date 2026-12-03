@@ -61,11 +61,14 @@ export function createMessageBlobs(container: HTMLElement, opts: MessageBlobsOpt
   // ---- Input pill --------------------------------------------------------
   const form = document.createElement('form');
   form.setAttribute('aria-label', 'New message');
+  // Own cursor zone so the page's "+" blob-drop cursor doesn't apply inside
+  // the form — CustomCursor shows its default dot for unrecognized zones.
+  form.setAttribute('data-cursor', 'blob-form');
   form.style.cssText = `position:absolute;z-index:50;display:none;flex-direction:column;gap:0;width:340px;max-width:calc(100% - 32px);box-sizing:border-box;background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:2px solid #62626E;border-radius:20px;cursor:default;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;overflow:hidden;`;
 
   // Color swatch row
   const swatchRow = document.createElement('div');
-  swatchRow.style.cssText = 'display:flex;gap:8px;padding:12px 16px 10px;border-bottom:1.5px solid #ebebeb;';
+  swatchRow.style.cssText = 'display:flex;gap:0;padding:8px 12px 6px;border-bottom:1.5px solid #ebebeb;';
 
   const swatchCursor = (hex: string) => {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="${hex}" stroke="white" stroke-width="1.5"/></svg>`;
@@ -87,7 +90,9 @@ export function createMessageBlobs(container: HTMLElement, opts: MessageBlobsOpt
     btn.setAttribute('aria-label', `Color ${col}`);
     btn.setAttribute('data-cursor', 'swatch');
     btn.setAttribute('data-cursor-color', col);
-    btn.style.cssText = `width:22px;height:22px;border-radius:50%;background:${col};border:none;cursor:pointer;flex-shrink:0;transition:transform 0.15s cubic-bezier(0.22,1,0.36,1);box-sizing:border-box;outline:none;`;
+    // 30px hit target with a 22px visible dot (4px padding, background clipped
+    // to content). Swatches touch, so the old 8px gaps are now clickable too.
+    btn.style.cssText = `width:30px;height:30px;padding:4px;border-radius:50%;background:${col};background-clip:content-box;border:none;cursor:pointer;flex-shrink:0;transition:transform 0.15s cubic-bezier(0.22,1,0.36,1);box-sizing:border-box;outline:none;`;
     btn.style.cursor = swatchCursor(col);
     btn.addEventListener('click', (e) => {
       e.stopPropagation();

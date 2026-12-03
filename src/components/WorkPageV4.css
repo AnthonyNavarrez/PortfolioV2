@@ -15,6 +15,20 @@
   box-sizing: border-box;
 }
 
+/* Large monitors: scale the whole main column (header + project grid) up
+   proportionally. zoom keeps the fixed-px card animations in sync with
+   their cards. The column grows past #root's 1126px, so a negative margin
+   re-centers it — margins inside a zoomed element are themselves scaled,
+   hence the divide by the zoom. Nav, footer and cursor live outside
+   .v4-main and are unaffected. Zoom levels: --bigscreen-zoom in index.css. */
+@media (min-width: 1600px) {
+  .v4-main {
+    zoom: var(--bigscreen-zoom);
+    width: 1126px;
+    margin-left: calc(1126px * (1 - var(--bigscreen-zoom)) / (2 * var(--bigscreen-zoom)));
+  }
+}
+
 /* ── Header ───────────────────────────────────────────────── */
 .v4-header {
   display: flex;
@@ -280,8 +294,10 @@
 /* Icons: start hidden, JS animates them in via FLIP */
 .v4-footer__icons {
   position: absolute;
-  right: -24px;
-  bottom: 20px;
+  /* Mirrors the credits block: 24px in from the edge, vertically centered
+     on its two lines (32px padding + ~54px block → center ≈ 59px). */
+  right: 24px;
+  bottom: 47px;
   display: flex;
   align-items: center;
   gap: 32px;

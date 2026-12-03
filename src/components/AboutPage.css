@@ -12,6 +12,17 @@
   box-sizing: border-box;
 }
 
+/* Large monitors: scale main content up (levels: --bigscreen-zoom in index.css).
+   The column grows past #root's 1126px, so a negative margin re-centers it —
+   margins inside a zoomed element are themselves scaled, hence the divide. */
+@media (min-width: 1600px) {
+  .about-main {
+    zoom: var(--bigscreen-zoom);
+    width: 1126px;
+    margin-left: calc(1126px * (1 - var(--bigscreen-zoom)) / (2 * var(--bigscreen-zoom)));
+  }
+}
+
 /* ── Intro row ── */
 .about-intro-row {
   display: flex;
@@ -66,11 +77,15 @@
 .about-polaroid--large {
   top: 28px;
   left: 0;
+  z-index: 2;
 }
 
+/* Small card tucks behind the large one with just its top-right corner
+   peeking out; hovering the large card slides it out (see below). */
 .about-polaroid--small {
-  bottom: 28px;
-  right: 0;
+  top: 60px;
+  left: 80px;
+  z-index: 1;
 }
 
 .about-polaroid__frame {
@@ -86,8 +101,23 @@
 }
 
 .about-polaroid--small .about-polaroid__frame {
-  transform: rotate(2deg);
+  position: relative;
+  transform: rotate(9deg);
   width: 138px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reveal: transform lives on the frame because .about-polaroid's entrance
+   animation holds its own transform. Hovering the revealed small card keeps
+   it out so it doesn't snap back when the pointer moves onto it. */
+.about-polaroids:has(.about-polaroid--large:hover, .about-polaroid--small:hover) .about-polaroid--small .about-polaroid__frame {
+  transform: translateX(120px) rotate(14deg);
+}
+
+.about-polaroids:has(.about-polaroid--large:hover, .about-polaroid--small:hover) .about-polaroid__label--bottom {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
 }
 
 .about-polaroid__img {
@@ -111,7 +141,8 @@
   height: 100%;
   object-fit: cover;
   object-position: 85% 100%;
-  transform: scale(1.4);
+  /* shift left within the frame; the 1.4x scale leaves ~38px of overflow per side */
+  transform: translateX(-12px) scale(1.4);
   transform-origin: center bottom;
   border-radius: 0;
   box-shadow: none;
@@ -136,9 +167,22 @@
 }
 
 .about-polaroid__label--bottom {
-  bottom: 0;
+  /* Lives inside the small card's frame, so it slides and rotates with the
+     card. At rest it's tucked behind the large card with it. Opacity flips
+     instantly (no fade) while hidden: on at hover start, and off only after
+     the 0.5s slide back in has finished. */
+  top: -22px;
+  left: 0;
   right: 0;
-  animation-delay: 1050ms;
+  text-align: center;
+  /* At rest the label's right end would stick out past the large card along
+     with the peeking corner, so it tucks further left and slides back to
+     center as the card comes out. */
+  transform: translateX(-45px);
+  animation: none;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0s linear 0.5s;
 }
 
 .about-polaroid--large {
@@ -279,6 +323,7 @@
 }
 
 .about-strip-item__caption {
+  text-align: center;
   font-size: 11px;
   font-weight: 400;
   color: #acacac;
@@ -306,6 +351,9 @@
   gap: 12.75px;
   overflow-x: auto;
   scrollbar-width: none;
+  /* Headroom so the hover-enlarged cover isn't clipped (same trick as the photo strip) */
+  padding-top: 56px;
+  margin-top: -56px;
   padding-right: 60px;
   padding-bottom: 4px;
   mask-image: linear-gradient(to right, transparent 0, black 24px, black calc(100% - 80px), transparent 100%);
@@ -316,6 +364,27 @@
   display: none;
 }
 
+/* Hover: enlarge + reveal caption, mirroring .about-strip-item */
+.about-album {
+  flex-shrink: 0;
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+  margin-left: 0;
+  margin-right: 0;
+  transition: margin 0.22s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+}
+
+.about-album:hover {
+  z-index: 10;
+  /* (1.35 − 1) × 150px / 2 ≈ 26px of growth per side */
+  margin-left: 26px;
+  margin-right: 26px;
+}
+
 .about-albums__cover {
   flex-shrink: 0;
   width: 150px;
@@ -323,6 +392,29 @@
   object-fit: cover;
   border-radius: 4.25px;
   display: block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.about-album:hover .about-albums__cover {
+  transform: scale(1.35);
+}
+
+.about-album__caption {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 400;
+  color: #acacac;
+  letter-spacing: -0.38px;
+  margin: 0;
+  line-height: normal;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.about-album:hover .about-album__caption {
+  opacity: 1;
 }
 
 /* ── Scroll arrow wrappers ── */
@@ -351,7 +443,7 @@
 }
 
 .about-scroll-arrow--albums {
-  top: 50%;
+  top: 75px; /* cover center: row's 56px headroom is offset by its −56px margin */
 }
 
 .about-scroll-arrow--left {
