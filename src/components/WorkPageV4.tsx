@@ -113,6 +113,17 @@ export default function WorkPageV4() {
     const svgN    = nthonySvgRef.current
     if (!svgIcon || !svgN) return
 
+    // Letter pop-in: A + NTHONY appear one at a time in a random order.
+    // Slot 0 is the A icon (its own SVG), slots 1–6 are NTHONY's glyphs.
+    const POP_START = 150, POP_STAGGER = 90, POP_DURATION = 450
+    const order = Array.from({ length: 7 }, (_, i) => i)
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]]
+    }
+    const delays: number[] = []
+    order.forEach((slot, rank) => { delays[slot] = POP_START + rank * POP_STAGGER })
+
     const cleanupA = createStickyIcon(svgIcon, { outlines: aIconOutlines as AIconOutlines, jiggle: 0.25, stickiness: 0.7, lag: 0.5, height: 100 })
     const cleanupN = createStickyType(svgN, {
       glyphs: glyphData as PuddleGlyphData,
@@ -121,9 +132,18 @@ export default function WorkPageV4() {
       maxCapHeight: 59,
       padding: 0,
       text: 'NTHONY',
+      popIn: { delays: delays.slice(1), duration: POP_DURATION },
     })
 
-    return () => { cleanupA(); cleanupN() }
+    // The A is a separate SVG, so it pops via the CSS `scale` property (keeps
+    // its rotate transform). Same overshoot curve as the NTHONY glyphs.
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const popA = reduced ? null : svgIcon.animate(
+      [{ scale: '0' }, { scale: '1' }],
+      { duration: POP_DURATION, delay: delays[0], easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)', fill: 'backwards' },
+    )
+
+    return () => { popA?.cancel(); cleanupA(); cleanupN() }
   }, [])
 
   return (

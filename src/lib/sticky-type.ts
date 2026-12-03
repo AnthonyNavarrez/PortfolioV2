@@ -31,15 +31,21 @@ export interface StickyTypeOptions {
   padding?: number;
   /** Max cap height in viewBox units (keeps short words from getting huge). */
   maxCapHeight?: number;
+  /** Pop each letter in on mount: per-letter start delay in ms (by glyph index,
+   *  spaces excluded). Letters without an entry appear immediately. */
+  popIn?: { delays: number[]; duration?: number };
 }
 
 interface Vertex { rx: number; ry: number; dx: number; dy: number; vx: number; vy: number; nx: number; ny: number }
-interface Glyph { minx: number; maxx: number; miny: number; maxy: number; cs: Vertex[][] }
+interface Glyph { minx: number; maxx: number; miny: number; maxy: number; cs: Vertex[][]; pop: number }
 interface Pt { x: number; y: number }
 
 const CAP = 720;       // Puddle cap height in font units
 const SPACE = 260;     // word-space advance in font units
 const REF_SCALE = 0.31; // the font-unit → px scale the constants were tuned at (~223px cap height)
+
+/** Ease-out with a small overshoot, for the letter pop-in. */
+const easeOutBack = (t: number) => { const c = 1.70158; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
 
 export function createStickyType(svg: SVGSVGElement, opts: StickyTypeOptions): () => void {
   const vb = svg.viewBox.baseVal;
@@ -64,10 +70,11 @@ export function createStickyType(svg: SVGSVGElement, opts: StickyTypeOptions): (
 
   const glyphs: Glyph[] = [];
   const contours: Vertex[][] = [];
+  const contourGlyph: number[] = []; // contour index → owning glyph index
   for (const ch of chars) {
     if (ch === ' ') { x += SPACE * sc; continue; }
     const g = f.g[ch];
-    const gl: Glyph = { minx: Infinity, maxx: -Infinity, miny: Infinity, maxy: -Infinity, cs: [] };
+    const gl: Glyph = { minx: Infinity, maxx: -Infinity, miny: Infinity, maxy: -Infinity, cs: [], pop: 1 };
     for (const src of g.c) {
       const verts: Vertex[] = [];
       for (let p = 0; p < src.length; p += 2) {
@@ -76,7 +83,7 @@ export function createStickyType(svg: SVGSVGElement, opts: StickyTypeOptions): (
         gl.minx = Math.min(gl.minx, rx); gl.maxx = Math.max(gl.maxx, rx);
         gl.miny = Math.min(gl.miny, ry); gl.maxy = Math.max(gl.maxy, ry);
       }
-      contours.push(verts); gl.cs.push(verts);
+      contours.push(verts); gl.cs.push(verts); contourGlyph.push(glyphs.length);
     }
     glyphs.push(gl);
     x += g.w * sc;
@@ -168,9 +175,14 @@ export function createStickyType(svg: SVGSVGElement, opts: StickyTypeOptions): (
 
   const buildPath = () => {
     let d = '';
-    for (const v of contours) {
+    for (let ci = 0; ci < contours.length; ci++) {
+      const v = contours[ci];
       const n = v.length;
-      const P = v.map((q) => ({ x: q.rx + q.dx, y: q.ry + q.dy }));
+      const gl = glyphs[contourGlyph[ci]];
+      if (gl.pop <= 0) continue;
+      // Pop-in scale about the glyph's bottom center
+      const ox = (gl.minx + gl.maxx) / 2, oy = gl.maxy, k = gl.pop;
+      const P = v.map((q) => ({ x: ox + (q.rx + q.dx - ox) * k, y: oy + (q.ry + q.dy - oy) * k }));
       d += `M${P[0].x.toFixed(1)} ${P[0].y.toFixed(1)}`;
       for (let k = 0; k < n; k++) { // closed Catmull-Rom → cubic Bézier
         const p0 = P[(k - 1 + n) % n], p1 = P[k], p2 = P[(k + 1) % n], p3 = P[(k + 2) % n];
@@ -255,10 +267,33 @@ export function createStickyType(svg: SVGSVGElement, opts: StickyTypeOptions): (
   svg.addEventListener('pointerenter', onMove);
   svg.addEventListener('pointermove', onMove);
   svg.addEventListener('pointerleave', onLeave);
+
+  // ---- Pop-in ------------------------------------------------------------
+  // Runs its own loop (the physics loop sleeps at rest) and only touches the
+  // per-glyph scale; buildPath applies it.
+  let popRaf = 0;
+  if (opts.popIn && !reduced) {
+    const { delays, duration = 450 } = opts.popIn;
+    const start = performance.now();
+    glyphs.forEach((gl, i) => { if (delays[i] != null) gl.pop = 0; });
+    const popStep = (now: number) => {
+      let done = true;
+      glyphs.forEach((gl, i) => {
+        if (delays[i] == null) return;
+        const t = (now - start - delays[i]) / duration;
+        gl.pop = t <= 0 ? 0 : t >= 1 ? 1 : easeOutBack(t);
+        if (t < 1) done = false;
+      });
+      if (!running) buildPath();
+      if (!done) popRaf = requestAnimationFrame(popStep);
+    };
+    popRaf = requestAnimationFrame(popStep);
+  }
   buildPath();
 
   return () => {
     cancelAnimationFrame(raf);
+    cancelAnimationFrame(popRaf);
     running = false;
     svg.removeEventListener('pointerenter', onMove);
     svg.removeEventListener('pointermove', onMove);

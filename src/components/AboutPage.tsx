@@ -62,12 +62,12 @@ const SIDE_PHOTOS = [
 ]
 
 const ALBUMS = [
-  albumOlivia,
-  albumAriana,
-  albumConan,
-  albumLaufey,
-  album5,
-  album6,
+  { src: albumOlivia, caption: 'You Seem Pretty Sad for a Girl So in Love - Olivia Rodrigo' },
+  { src: albumAriana, caption: 'petal - Ariana Grande' },
+  { src: albumConan,  caption: 'Wishbone - Conan Gray' },
+  { src: albumLaufey, caption: 'Bewitched - Laufey' },
+  { src: album5,      caption: "Man's Best Friend - Sabrina Carpenter" },
+  { src: album6,      caption: 'this is how tomorrow moves - beabadoobee' },
 ]
 
 function useScrollDrag(ref: React.RefObject<HTMLDivElement | null>) {
@@ -111,7 +111,9 @@ function useScrollDrag(ref: React.RefObject<HTMLDivElement | null>) {
     const onMouseMove = (e: MouseEvent) => {
       if (dragging.current) {
         const x = e.pageX - el.offsetLeft
-        el.scrollLeft = scrollLeft.current - (x - startX.current)
+        // Mouse delta is in screen px; scrollLeft is in the element's own
+        // px, which differ when the big-screen CSS zoom is active.
+        el.scrollLeft = scrollLeft.current - (x - startX.current) / (el.currentCSSZoom || 1)
         return
       }
       // Edge hover (uses cached rect)
@@ -221,9 +223,9 @@ function AboutPage() {
                 </div>
               </div>
             </div>
-            <p className="about-polaroid__label about-polaroid__label--bottom">and me on the inside</p>
             <div className="about-polaroid about-polaroid--small">
               <div className="about-polaroid__frame">
+                <p className="about-polaroid__label about-polaroid__label--bottom">and me on the inside</p>
                 <img src={polaroid2} alt="" className="about-polaroid__img" />
               </div>
             </div>
@@ -301,8 +303,11 @@ function AboutPage() {
               className="about-albums__row"
               onScroll={onAlbumsScroll}
             >
-              {ALBUMS.map((src, i) => (
-                <img key={i} src={src} alt="" className="about-albums__cover" loading="lazy" decoding="async" />
+              {ALBUMS.map(a => (
+                <div key={a.caption} className="about-album">
+                  <img src={a.src} alt={a.caption} className="about-albums__cover" loading="lazy" decoding="async" />
+                  <p className="about-album__caption">{a.caption}</p>
+                </div>
               ))}
             </div>
             {albumsCanRight && (

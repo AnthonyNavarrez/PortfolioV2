@@ -22,6 +22,14 @@
   box-sizing: border-box;
 }
 
+/* Large monitors: scale main content up (levels: --bigscreen-zoom in index.css).
+   The page shell is already full-width, so auto margins keep it centered. */
+@media (min-width: 1600px) {
+  .designs-page__main {
+    zoom: var(--bigscreen-zoom);
+  }
+}
+
 /* ── Section ── */
 .designs__section {
   margin-bottom: 52px;

@@ -1,7 +1,9 @@
 .custom-cursor {
   position: fixed;
-  top: -11px;
-  left: -11px;
+  /* Half of the rendered size: 22px + 2 × 1.5px border (content-box) = 25px,
+     so the dot's center sits exactly on the real pointer hotspot. */
+  top: -12.5px;
+  left: -12.5px;
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -106,8 +108,9 @@
   width: 1.5px;
   height: 14px;
   border-radius: 2px;
-  top: -7px;
-  left: -1px;
+  /* Centered on the hotspot incl. the inherited 1.5px border: 4.5 × 17px */
+  top: -8.5px;
+  left: -2.25px;
 }
 
 /* ── Add / crosshair state ── */

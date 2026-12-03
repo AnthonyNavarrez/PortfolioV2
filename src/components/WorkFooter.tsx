@@ -35,9 +35,13 @@ export default function WorkFooter() {
       if (window.innerWidth <= 768) return
 
       const footerRect = footer.getBoundingClientRect()
-      // Animation window: footer top goes from viewport bottom → 40% up screen
+      // Animation window: footer top goes from viewport bottom → 40% up screen,
+      // capped at the footer's height — the page can only scroll until the
+      // footer is fully in view, so on tall viewports the 60% window was never
+      // reached and the icons stopped short of the footer.
+      const span = Math.min(window.innerHeight * 0.6, footerRect.height)
       const progress = Math.max(0, Math.min(1,
-        (window.innerHeight - footerRect.top) / (window.innerHeight * 0.6)
+        (window.innerHeight - footerRect.top) / span
       ))
       const eased = easeOut(progress)
 
