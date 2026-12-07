@@ -1,0 +1,66 @@
+/* Case study design system — shared by Homie, Momento, GCal, Homebody, Fitzi.
+   Values follow the GCal case study. Change a token here to restyle every
+   case study at once. (Hand VFX and ACM Design keep their own Figma styles.) */
+
+:root {
+  /* Font & colour */
+  --cs-font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --cs-bg: #f2f2f2;
+  --cs-ink: #252530;    /* headings, labels */
+  --cs-muted: #62626e;  /* body copy */
+
+  /* Page title */
+  --cs-title-size: 38px;
+  --cs-title-weight: 700;
+  --cs-title-lh: 1.1;
+  --cs-title-ls: -0.8px;
+
+  /* Tagline under the title */
+  --cs-tagline-size: 17px;
+  --cs-tagline-weight: 400;
+  --cs-tagline-lh: 1.5;
+
+  /* Section heading */
+  --cs-h2-size: 30px;
+  --cs-h2-weight: 600;
+  --cs-h2-lh: 1.3;
+  --cs-h2-ls: -0.5px;
+
+  /* Sub-heading / card title */
+  --cs-h3-size: 20px;
+  --cs-h3-weight: 600;
+  --cs-h3-lh: 1.3;
+
+  /* Small card / item title */
+  --cs-h4-size: 17px;
+  --cs-h4-weight: 600;
+  --cs-h4-lh: 1.3;
+
+  /* Body copy */
+  --cs-body-size: 16px;
+  --cs-body-weight: 450;
+  --cs-body-lh: 1.5;
+
+  /* Eyebrow / section label */
+  --cs-label-size: 11.5px;
+  --cs-label-weight: 510;
+  --cs-label-ls: 0.5px;
+
+  /* Meta row (Role / Timeline / Team …) */
+  --cs-meta-label-size: 15.3px;
+  --cs-meta-label-weight: 510;
+  --cs-meta-value-size: 14px;
+  --cs-meta-value-weight: 400;
+  --cs-meta-value-lh: 1.5;
+
+  /* Tables */
+  --cs-table-head-size: 13px;
+  --cs-table-head-weight: 510;
+  --cs-table-cell-size: 13.5px;
+  --cs-table-cell-weight: 400;
+  --cs-table-cell-lh: 1.5;
+
+  /* Spacing */
+  --cs-content-gap: 86px;  /* between sections */
+  --cs-section-gap: 20px;  /* inside a section */
+}

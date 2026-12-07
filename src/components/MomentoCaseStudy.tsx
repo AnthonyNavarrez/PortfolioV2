@@ -12,6 +12,7 @@ import momentoPin from '../assets/momento-pin.svg'
 import ipadFrame from '../assets/momento-cs/ipad-mockup.png'
 import ipadScreenshot from '../assets/momento-cs/ipad-screenshot.png'
 import { momentoJourneys, momentoVisualDirection } from '../data/momento'
+import './CaseStudyTokens.css'
 import './MomentoCaseStudy.css'
 
 const PROBLEMS = [

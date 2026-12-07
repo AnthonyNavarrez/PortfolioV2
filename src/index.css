@@ -166,10 +166,39 @@ code {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 40px;
-  background: linear-gradient(to bottom, transparent 0%, rgba(248, 248, 248, 0.6) 100%);
+  height: 56px;
   pointer-events: none;
   z-index: 998;
+}
+
+/* Progressive blur: two backdrop-blurred layers, each faded in by a mask —
+   light blur across the whole strip, stronger blur near the very bottom.
+   (The blur lives on the pseudo-elements: a parent with its own
+   backdrop-filter/mask/opacity would cut them off from the page behind.)
+
+   ORDER MATTERS: the -webkit- line must come BEFORE the unprefixed one. The
+   production minifier (Lightning CSS) treats them as one property and keeps
+   only the last; with -webkit- last, Chrome (which only reads the unprefixed
+   property) got no blur on the deployed site while dev looked fine. */
+.bottom-blur::before,
+.bottom-blur::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.bottom-blur::before {
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 60%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 60%);
+}
+
+.bottom-blur::after {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 40%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 40%, black 100%);
 }
 
 @media (max-width: 640px) {

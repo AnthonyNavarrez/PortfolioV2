@@ -15,7 +15,7 @@ import homieCalendar    from '../assets/Homie-Calendar.mp4'
 import earlyFlows from '../assets/v3/homie/early-flows.png'
 import midFidelityFlows from '../assets/v3/homie/mid-fidelity-flows.png'
 import screenExplorations from '../assets/v3/homie/screen-explorations.png'
-import catHouseMark from '../assets/v3/homie/cat-house-mark.svg'
+import './CaseStudyTokens.css'
 import './HomieCaseStudyV3.css'
 
 const FEATURES = [
@@ -51,7 +51,7 @@ function HomieCaseStudyV3() {
             <Reveal delay={0.05}><p className="cs-subtitle">A digital household facilitating roommate coordination</p></Reveal>
 
             <Reveal delay={0.1}>
-              <div className="cs-hero-image">
+              <div className="cs-hero-image cs-hero-image--intro">
                 <img src={appShowcase} alt="Homie app showcase" className="cs-hero-image__bg" />
                 <div className="cs-phone-wrap">
                   <video src={homieOnboarding} autoPlay muted loop playsInline className="cs-phone-video" />
@@ -291,16 +291,6 @@ function HomieCaseStudyV3() {
                 <div className="cs-color-swatch cs-color-swatch--wide" style={{ background: 'linear-gradient(151deg, #ffd2cd 1.6%, #fffbe4 56%, #7cebff 100%)' }} />
               </div>
             </div>
-            </Reveal>
-
-            <Reveal delay={0.05}>
-              <div className="cs-brand">
-                <img src={catHouseMark} alt="Homie cat and house logo mark" className="cs-brand__mark" />
-                <div className="cs-brand__text">
-                  <p className="cs-h3" style={{ marginBottom: 16 }}>Homey, by design.</p>
-                  <p className="cs-body--muted cs-body--lg">The logo combines a house outline and a cat, one of the most common house pets. It plays on "Homie," meaning a good friend, and "homey," meaning cozy, comfortable, and inviting. Pets bring a sense of warmth and calmness—the feeling Homie aims to bring to the user.</p>
-                </div>
-              </div>
             </Reveal>
           </section>
 

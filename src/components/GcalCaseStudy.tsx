@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import step5Img from '../assets/gcal/step5-autobook.png'
 import pollingPlaceholder from '../assets/Polling selected (1).png'
 import { useSections } from '../contexts/NavSidebarContext'
@@ -7,8 +7,15 @@ import iconEmoji   from '../assets/v3/icon-emoji.svg'
 import iconClock   from '../assets/v3/icon-clock.svg'
 import iconUsers   from '../assets/v3/icon-users.svg'
 import iconSpanner from '../assets/v3/icon-spanner.svg'
-import overviewVideo from '../assets/Gcal polling demo.mp4'
+// Web-encoded clips cut from 'Gcal polling demo.mp4' (36 MB original): 1440px,
+// no audio, faststart — each step gets its own short loop instead of seeking.
+import overviewVideo from '../assets/gcal/polling-overview.mp4'
+import step1Video    from '../assets/gcal/polling-step1.mp4'
+import step2Video    from '../assets/gcal/polling-step2.mp4'
+import step3Video    from '../assets/gcal/polling-step3.mp4'
+import step4Video    from '../assets/gcal/polling-step4.mp4'
 import BackToTop from './BackToTop'
+import './CaseStudyTokens.css'
 import './GcalCaseStudy.css'
 
 const PAIN_POINTS = [
@@ -35,40 +42,35 @@ const STEPS = [
     label: 'Create a plan',
     title: 'Create a plan.',
     body: 'The organizer sets an event poll, same UI as natural GCal. Decide how many time slots are suggested, and toggle auto scheduling the highest voted time by a certain date.',
-    videoStart: 0,
-    videoEnd: 20,
+    video: step1Video,
   },
   {
     num: '02',
     label: 'Get best times',
     title: 'Get the best times.',
     body: "GCal Polling reads everyone's free/busy blocks and ranks the top few slots. This solves pain point 1: no more scanning a wall of open times.",
-    videoStart: 20,
-    videoEnd: 25,
+    video: step2Video,
   },
   {
     num: '03',
     label: 'Vote in one tap',
     title: 'Vote in one tap.',
     body: 'Everyone votes on the suggested times from their GCal or link, no account needed. This keeps coordination inside Calendar instead of across tabs and chats (pain point 2).',
-    videoStart: 25,
-    videoEnd: 31,
+    video: step3Video,
   },
   {
     num: '04',
     label: 'Hold & nudge',
     title: 'Hold and nudge.',
     body: "Each option shows on everyone's calendar as a tentative hold so nobody double-books it. People who haven't voted get automatic reminders.",
-    videoStart: 32,
-    videoEnd: 36,
+    video: step4Video,
   },
   {
     num: '05',
     label: 'Auto-book',
     title: 'Book automatically.',
     body: 'At a set date/time, the top time becomes a scheduled event with invites sent and the other holds cleared. Nobody has to chase replies or send the invite by hand (pain point 3).',
-    videoStart: null,
-    videoEnd: null,
+    video: null,
   },
 ]
 
@@ -141,43 +143,47 @@ const RISKS = [
   },
 ]
 
-const VIDEO_START = 20
-
-function StepMedia({ start, end, wide }: { start: number | null; end: number | null; wide?: boolean }) {
-  const ref = useRef<HTMLVideoElement>(null)
+function StepMedia({ src, wide }: { src: string | null; wide?: boolean }) {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
   const [ready, setReady] = useState(false)
   const cls = `gc-step-row__media${wide ? ' gc-step-row__media--wide' : ''}`
 
-  if (start === null) {
+  // Only start downloading a step clip as it nears the screen, so the clips
+  // further down don't compete with the overview video on page load.
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!el || !src) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setNear(true); io.disconnect() }
+    }, { rootMargin: '400px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [src])
+
+  if (src === null) {
     return <img src={step5Img} alt="" className={cls} />
   }
 
   return (
-    <div className={`gc-step-media-wrap${wide ? ' gc-step-media-wrap--wide' : ''}`}>
+    <div ref={wrapRef} className={`gc-step-media-wrap${wide ? ' gc-step-media-wrap--wide' : ''}`}>
       {!ready && <div className="gc-step-media__spinner" />}
       <video
-        ref={ref}
-        src={overviewVideo}
+        src={near ? src : undefined}
         className={cls}
         autoPlay
         muted
+        loop
         playsInline
+        preload="none"
         style={{ opacity: ready ? 1 : 0 }}
         onCanPlay={() => setReady(true)}
-        onLoadedMetadata={() => { if (ref.current) ref.current.currentTime = start }}
-        onTimeUpdate={() => {
-          if (ref.current && end !== null && ref.current.currentTime >= end) {
-            ref.current.currentTime = start
-            ref.current.play()
-          }
-        }}
       />
     </div>
   )
 }
 
 export default function GcalCaseStudy() {
-  const videoRef = useRef<HTMLVideoElement>(null)
   const [videoReady, setVideoReady] = useState(false)
 
   useSections([
@@ -214,15 +220,14 @@ export default function GcalCaseStudy() {
                   </div>
                 )}
                 <video
-                  ref={videoRef}
                   src={overviewVideo}
                   autoPlay
                   muted
+                  loop
                   playsInline
+                  preload="auto"
                   style={{ opacity: videoReady ? 1 : 0 }}
                   onCanPlay={() => setVideoReady(true)}
-                  onLoadedMetadata={() => { if (videoRef.current) videoRef.current.currentTime = VIDEO_START }}
-                  onEnded={() => { if (videoRef.current) { videoRef.current.currentTime = VIDEO_START; videoRef.current.play() } }}
                 />
               </div>
             </Reveal>
@@ -310,7 +315,7 @@ export default function GcalCaseStudy() {
               {STEPS.map((s, i) => (
                 <Reveal key={s.num} delay={i * 0.06}>
                   <div className="gc-step-row">
-                    <StepMedia start={s.videoStart} end={s.videoEnd} wide={i === 2} />
+                    <StepMedia src={s.video} wide={i === 2} />
                     <div className="gc-step-row__text">
                       <p className="gc-step-row__title">{s.title}</p>
                       <p className="gc-step-row__body">{s.body}</p>

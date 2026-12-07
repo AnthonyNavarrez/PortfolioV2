@@ -15,6 +15,7 @@ import {
   homebodyPainPoints,
 } from '../data/homebody'
 import Reveal from './Reveal'
+import './CaseStudyTokens.css'
 import './HomebodyCaseStudy.css'
 
 const NON_NEGOTIABLES = [

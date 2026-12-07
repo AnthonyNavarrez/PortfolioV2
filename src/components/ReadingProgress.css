@@ -1,0 +1,21 @@
+/* Case study reading progress — fixed to the bottom edge of the screen. */
+.reading-progress {
+  --reading-progress-color: #3478f6;
+  --reading-progress-height: 4px;
+
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--reading-progress-height);
+  pointer-events: none;
+  z-index: 999; /* above .bottom-blur (998), below the custom cursor */
+}
+
+.reading-progress__bar {
+  height: 100%;
+  background: var(--reading-progress-color);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
