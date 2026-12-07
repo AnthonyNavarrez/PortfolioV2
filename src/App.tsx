@@ -1,5 +1,4 @@
 import { Route, Routes, useLocation } from 'react-router-dom'
-import { useEffect, useState } from 'react'
 import { FooterStarsProvider } from './contexts/FooterStarsContext'
 import { NavSidebarProvider } from './contexts/NavSidebarContext'
 import NavSidebar from './components/NavSidebar'
@@ -19,7 +18,7 @@ import DesignsPage from './components/DesignsPage'
 import ScrollToTop from './components/ScrollToTop'
 import MessagePage from './components/MessagePage'
 import ScrollReveal from './components/ScrollReveal'
-import LoadingScreen from './components/LoadingScreen'
+import ReadingProgress from './components/ReadingProgress'
 
 function AnimatedRoutes() {
   const location = useLocation()
@@ -43,31 +42,16 @@ function AnimatedRoutes() {
 }
 
 function App() {
-  const [loading, setLoading] = useState(true)
-  const [visible, setVisible] = useState(true)
-
-  useEffect(() => {
-    const hide = () => {
-      setLoading(false)
-      setTimeout(() => setVisible(false), 500)
-    }
-    if (document.readyState === 'complete') {
-      setTimeout(hide, 600)
-    } else {
-      window.addEventListener('load', () => setTimeout(hide, 600), { once: true })
-    }
-  }, [])
-
   return (
     <FooterStarsProvider>
       <NavSidebarProvider>
-        {visible && <LoadingScreen visible={loading} />}
         <div className="bottom-blur" />
         <CustomCursor />
         <ScrollToTop />
         <ScrollReveal />
         <NavSidebar />
         <AnimatedRoutes />
+        <ReadingProgress />
       </NavSidebarProvider>
     </FooterStarsProvider>
   )

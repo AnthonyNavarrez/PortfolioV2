@@ -37,17 +37,36 @@ export interface StickyTypeOptions {
 }
 
 interface Vertex { rx: number; ry: number; dx: number; dy: number; vx: number; vy: number; nx: number; ny: number }
-interface Glyph { minx: number; maxx: number; miny: number; maxy: number; cs: Vertex[][]; pop: number }
+interface Glyph {
+  minx: number; maxx: number; miny: number; maxy: number; cs: Vertex[][]; pop: number;
+  /** Fly-in: offset (viewBox units) and scale about the glyph centre; 0/0/1 = at rest. */
+  fx: number; fy: number; fs: number;
+}
+
+/** Per-letter move into place: each glyph starts displaced and settles on its own clock. */
+export interface StickyTypeFly {
+  /** Given a glyph's resting centre in screen px, where it should start from:
+   *  screen-px offset and scale (about its centre). */
+  from: (center: { x: number; y: number }) => { dx: number; dy: number; scale: number };
+  /** Per-glyph start delay and duration in ms (by glyph index, spaces excluded). */
+  delays: number[];
+  durations: number[];
+}
+
+export type StickyTypeHandle = (() => void) & { fly: (opts: StickyTypeFly) => void };
 interface Pt { x: number; y: number }
 
 const CAP = 720;       // Puddle cap height in font units
 const SPACE = 260;     // word-space advance in font units
 const REF_SCALE = 0.31; // the font-unit → px scale the constants were tuned at (~223px cap height)
 
+/** Ease-in-out (cubic), for the fly-in. Matches CSS cubic-bezier(0.65, 0, 0.35, 1). */
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
 /** Ease-out with a small overshoot, for the letter pop-in. */
 const easeOutBack = (t: number) => { const c = 1.70158; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
 
-export function createStickyType(svg: SVGSVGElement, opts: StickyTypeOptions): () => void {
+export function createStickyType(svg: SVGSVGElement, opts: StickyTypeOptions): StickyTypeHandle {
   const vb = svg.viewBox.baseVal;
   const W = vb && vb.width ? vb.width : svg.clientWidth;
   const H = vb && vb.height ? vb.height : svg.clientHeight;
@@ -74,7 +93,7 @@ export function createStickyType(svg: SVGSVGElement, opts: StickyTypeOptions): (
   for (const ch of chars) {
     if (ch === ' ') { x += SPACE * sc; continue; }
     const g = f.g[ch];
-    const gl: Glyph = { minx: Infinity, maxx: -Infinity, miny: Infinity, maxy: -Infinity, cs: [], pop: 1 };
+    const gl: Glyph = { minx: Infinity, maxx: -Infinity, miny: Infinity, maxy: -Infinity, cs: [], pop: 1, fx: 0, fy: 0, fs: 1 };
     for (const src of g.c) {
       const verts: Vertex[] = [];
       for (let p = 0; p < src.length; p += 2) {
@@ -182,7 +201,12 @@ export function createStickyType(svg: SVGSVGElement, opts: StickyTypeOptions): (
       if (gl.pop <= 0) continue;
       // Pop-in scale about the glyph's bottom center
       const ox = (gl.minx + gl.maxx) / 2, oy = gl.maxy, k = gl.pop;
-      const P = v.map((q) => ({ x: ox + (q.rx + q.dx - ox) * k, y: oy + (q.ry + q.dy - oy) * k }));
+      // Then the fly-in: scale about the glyph centre and offset
+      const cx = ox, cy = (gl.miny + gl.maxy) / 2, fs = gl.fs;
+      const P = v.map((q) => {
+        const x = ox + (q.rx + q.dx - ox) * k, y = oy + (q.ry + q.dy - oy) * k;
+        return { x: cx + (x - cx) * fs + gl.fx, y: cy + (y - cy) * fs + gl.fy };
+      });
       d += `M${P[0].x.toFixed(1)} ${P[0].y.toFixed(1)}`;
       for (let k = 0; k < n; k++) { // closed Catmull-Rom → cubic Bézier
         const p0 = P[(k - 1 + n) % n], p1 = P[k], p2 = P[(k + 1) % n], p3 = P[(k + 2) % n];
@@ -291,13 +315,45 @@ export function createStickyType(svg: SVGSVGElement, opts: StickyTypeOptions): (
   }
   buildPath();
 
-  return () => {
+  // ---- Fly-in --------------------------------------------------------------
+  // Like the pop-in, its own loop that only touches per-glyph offset/scale.
+  let flyRaf = 0;
+  const fly = (f: StickyTypeFly) => {
+    cancelAnimationFrame(flyRaf);
+    const ctm = svg.getScreenCTM();
+    const u = ctm ? ctm.a || 1 : 1; // screen px per viewBox unit
+    const start0 = glyphs.map((gl) => {
+      const cx = (gl.minx + gl.maxx) / 2, cy = (gl.miny + gl.maxy) / 2;
+      const center = ctm ? { x: ctm.a * cx + ctm.c * cy + ctm.e, y: ctm.b * cx + ctm.d * cy + ctm.f } : { x: cx, y: cy };
+      const o = f.from(center);
+      return { fx: o.dx / u, fy: o.dy / u, fs: o.scale };
+    });
+    if (reduced) { glyphs.forEach((gl) => { gl.fx = gl.fy = 0; gl.fs = 1; }); buildPath(); return; }
+    const start = performance.now();
+    const flyStep = (now: number) => {
+      let done = true;
+      glyphs.forEach((gl, i) => {
+        const t = (now - start - (f.delays[i] ?? 0)) / (f.durations[i] ?? 1000);
+        const e = t <= 0 ? 0 : t >= 1 ? 1 : easeInOutCubic(t);
+        const o = start0[i];
+        gl.fx = o.fx * (1 - e); gl.fy = o.fy * (1 - e); gl.fs = o.fs + (1 - o.fs) * e;
+        if (t < 1) done = false;
+      });
+      if (!running) buildPath();
+      if (!done) flyRaf = requestAnimationFrame(flyStep);
+    };
+    flyStep(start); // apply the start pose immediately (same frame), then animate
+  };
+
+  const cleanup = () => {
     cancelAnimationFrame(raf);
     cancelAnimationFrame(popRaf);
+    cancelAnimationFrame(flyRaf);
     running = false;
     svg.removeEventListener('pointerenter', onMove);
     svg.removeEventListener('pointermove', onMove);
     svg.removeEventListener('pointerleave', onLeave);
     path.remove();
   };
+  return Object.assign(cleanup, { fly });
 }

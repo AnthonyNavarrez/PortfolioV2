@@ -1,22 +1,24 @@
 /* ── Page shell ── */
 .fc-page {
   min-height: 100vh;
-  background: #f2f2f2;
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--cs-bg);
+  font-family: var(--cs-font);
   text-align: left;
   width: 100vw;
   margin-left: calc(50% - 50vw);
 }
 
 .fc-main {
-  padding: 43px 180px 100px 180px;
+  padding: 43px 150px 100px 150px;
 }
 
 .fc-content {
   display: flex;
   flex-direction: column;
-  gap: 51px;
-  max-width: 680px;
+  gap: var(--cs-content-gap);
+  /* Same column as Work / Designs / About: 1126px root − 2×150px padding,
+     widened on large monitors like those pages (--bigscreen-zoom). */
+  max-width: calc(826px * var(--bigscreen-zoom));
   margin: 0 auto;
 }
 
@@ -28,20 +30,20 @@
 }
 
 .fc-title {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 54px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -1px;
-  color: #353535;
+  font-family: var(--cs-font);
+  font-size: var(--cs-title-size);
+  font-weight: var(--cs-title-weight);
+  line-height: var(--cs-title-lh);
+  letter-spacing: var(--cs-title-ls);
+  color: var(--cs-ink);
   margin: 0;
 }
 
 .fc-tagline {
-  font-size: 23.8px;
-  font-weight: 400;
-  line-height: 1.45;
-  color: #62626e;
+  font-size: var(--cs-tagline-size);
+  font-weight: var(--cs-tagline-weight);
+  line-height: var(--cs-tagline-lh);
+  color: var(--cs-muted);
   margin: 0;
 }
 
@@ -76,9 +78,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 17px;
-  font-weight: 510;
-  color: #353535;
+  font-size: var(--cs-meta-label-size);
+  font-weight: var(--cs-meta-label-weight);
+  color: var(--cs-ink);
 }
 
 .fc-meta__icon {
@@ -88,51 +90,52 @@
 }
 
 .fc-meta__value {
-  font-size: 15.3px;
-  font-weight: 400;
-  color: #62626e;
+  font-size: var(--cs-meta-value-size);
+  font-weight: var(--cs-meta-value-weight);
+  color: var(--cs-muted);
   margin: 0;
-  line-height: 1.45;
+  line-height: var(--cs-meta-value-lh);
 }
 
 /* ── Section ── */
 .fc-section {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--cs-section-gap);
 }
 
 /* ── Typography ── */
 .fc-label {
-  font-size: 11px;
-  font-weight: 510;
-  letter-spacing: 0.3px;
-  color: #353535;
+  font-size: var(--cs-label-size);
+  font-weight: var(--cs-label-weight);
+  letter-spacing: var(--cs-label-ls);
+  color: var(--cs-ink);
   margin: 0;
 }
 
 .fc-h2 {
-  font-size: 34px;
-  font-weight: 590;
-  line-height: 1.45;
-  letter-spacing: -0.5px;
-  color: #353535;
+  font-size: var(--cs-h2-size);
+  font-weight: var(--cs-h2-weight);
+  line-height: var(--cs-h2-lh);
+  letter-spacing: var(--cs-h2-ls);
+  color: var(--cs-ink);
   margin: 0;
 }
 
 .fc-h3 {
-  font-size: 22.1px;
-  font-weight: 590;
-  line-height: 1.45;
-  color: #353535;
+  font-size: var(--cs-h3-size);
+  font-weight: var(--cs-h3-weight);
+  line-height: var(--cs-h3-lh);
+  color: var(--cs-ink);
   margin: 0;
+  letter-spacing: normal;
 }
 
 .fc-body {
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.45;
-  color: #62626e;
+  font-size: var(--cs-body-size);
+  font-weight: var(--cs-body-weight);
+  line-height: var(--cs-body-lh);
+  color: var(--cs-muted);
   margin: 0;
 }
 
@@ -147,11 +150,12 @@
 }
 
 .fc-callout__heading {
-  font-size: 23.8px;
-  font-weight: 590;
-  line-height: 1.45;
-  color: #353535;
+  font-size: var(--cs-h3-size);
+  font-weight: var(--cs-h3-weight);
+  line-height: var(--cs-h3-lh);
+  color: var(--cs-ink);
   margin: 0;
+  letter-spacing: normal;
 }
 
 /* ── Image card (bg #e8e8e5) ── */
@@ -240,7 +244,7 @@
 .fc-brand__type-name {
   font-size: 27px;
   font-weight: 510;
-  color: #353535;
+  color: var(--cs-ink);
   margin: 0;
   line-height: 1.45;
 }
@@ -290,7 +294,7 @@
   transition: color 0.15s;
 }
 
-.fc-back-to-top:hover { color: #353535; }
+.fc-back-to-top:hover { color: var(--cs-ink); }
 @media (max-width: 640px) {
   .fc-image-card--first .fc-image-card__img {
     width: 120%;

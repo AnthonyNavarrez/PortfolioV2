@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { createStickyType } from '../lib/sticky-type'
-import type { PuddleGlyphData } from '../lib/sticky-type'
+import type { PuddleGlyphData, StickyTypeFly } from '../lib/sticky-type'
 import { createStickyIcon } from '../lib/stickyIcon'
 import type { AIconOutlines } from '../lib/stickyIcon'
 import glyphData    from '../assets/v4/puddle-glyphs.json'
@@ -28,6 +28,33 @@ const PROJECTS: { title: string; titleSuffix: string; desc: string; cover?: stri
   { title: 'Homebody',                titleSuffix: '',             desc: 'Survive each night, protect your base, explore the map',             video: videHomebody,                           href: '/homebody' },
   { title: 'Momento',                 titleSuffix: '',             desc: 'Pin memories on a live interactive map of LA',                       cover: coverMomento,                           href: '/momento'  },
 ]
+
+// ── First-visit intro ────────────────────────────────────────
+// The first time someone enters the site on the Work page (once per browser
+// tab session), only the name shows: it pops in at the centre of the screen,
+// then floats up into its normal spot and the rest of the page fades in.
+// Landing on any other page first skips it, as does reduced motion.
+const INTRO_KEY = 'work-intro-played'
+const INTRO_SCALE = 1.25   // name size while centred
+const FLOAT_AT    = 1500   // ms: pop-in ends ~1140ms, then a short hold
+const FLOAT_MS    = 1000   // ms: centre → normal position (average per letter)
+const FLOAT_SPREAD = 0.4   // each letter's duration varies ±20% around FLOAT_MS
+const FLOAT_STAGGER = 60   // ms: letters set off within this window (kept small so
+                           // they leave together and drift apart, not stutter)
+const REVEAL_AT   = 2200   // ms: nav, tagline, cards etc. start appearing
+
+let introPending = (() => {
+  try {
+    if (sessionStorage.getItem(INTRO_KEY)) return false
+    if (window.location.pathname !== '/' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      sessionStorage.setItem(INTRO_KEY, '1')
+      return false
+    }
+    return true
+  } catch {
+    return false
+  }
+})()
 
 function useClock() {
   const [time, setTime] = useState('')
@@ -66,6 +93,89 @@ export default function WorkPageV4() {
   const aIconSvgRef  = useRef<SVGSVGElement>(null)
   const nthonySvgRef = useRef<SVGSVGElement>(null)
   const [loaded, setLoaded] = useState(false)
+  const nameRef = useRef<HTMLDivElement>(null)
+  const flyNthonyRef = useRef<((opts: StickyTypeFly) => void) | null>(null)
+  const [intro] = useState(introPending)
+  const [revealed, setRevealed] = useState(!introPending)
+  const introOffset = intro ? REVEAL_AT : 0
+
+  // Intro: centre the name over the viewport before first paint, then float
+  // it back to its place and reveal everything else (hidden via the html
+  // class — see "First-visit intro" in WorkPageV4.css).
+  useLayoutEffect(() => {
+    if (!intro) return
+    const el = nameRef.current
+    if (!el) return
+    const root = document.documentElement
+    root.classList.add('work-intro')
+    root.style.overflow = 'hidden'
+    window.scrollTo(0, 0)
+
+    el.style.transition = 'none'
+    el.style.transformOrigin = 'center center'
+    el.style.transform = 'none'
+    const r = el.getBoundingClientRect()
+    // Measure how a 100px translate actually moves (large-monitor zoom scales it)
+    el.style.transform = 'translateX(100px)'
+    const k = (el.getBoundingClientRect().left - r.left) / 100 || 1
+    const dx = (window.innerWidth  / 2 - (r.left + r.width  / 2)) / k
+    const dy = (window.innerHeight / 2 - (r.top  + r.height / 2)) / k
+    el.style.transform = `translate(${dx}px, ${dy}px) scale(${INTRO_SCALE})`
+
+    // Float home letter by letter: drop the whole-name transform and, in the
+    // same frame, give every letter its own start pose (where it sat in the
+    // centred, scaled-up name) and its own delay + duration back to rest.
+    let flyA: Animation | null = null
+    const floatT = setTimeout(() => {
+      // Where the name really is right now (centred) vs. its resting place —
+      // measured, not assumed, so the hand-off to per-letter motion can't jump.
+      const t = el.getBoundingClientRect()
+      const V = { x: t.left + t.width / 2, y: t.top + t.height / 2 }
+      el.style.transform = 'none'
+      const n = el.getBoundingClientRect()
+      const C = { x: n.left + n.width / 2, y: n.top + n.height / 2 }
+      // Start offset (screen px) for a point p of a letter scaled about p
+      const from = (p: { x: number; y: number }) => ({
+        dx: V.x - C.x + (INTRO_SCALE - 1) * (p.x - C.x),
+        dy: V.y - C.y + (INTRO_SCALE - 1) * (p.y - C.y),
+        scale: INTRO_SCALE,
+      })
+      const delays    = Array.from({ length: 7 }, () => Math.random() * FLOAT_STAGGER)
+      const durations = Array.from({ length: 7 }, () => FLOAT_MS * (1 - FLOAT_SPREAD / 2 + Math.random() * FLOAT_SPREAD))
+
+      flyNthonyRef.current?.({ from, delays: delays.slice(1), durations: durations.slice(1) })
+
+      // The A is its own SVG, scaled about its bottom centre (CSS transform-origin)
+      const a = aIconSvgRef.current
+      if (a) {
+        const ar = a.getBoundingClientRect()
+        const o = from({ x: ar.left + ar.width / 2, y: ar.bottom })
+        flyA = a.animate(
+          [{ translate: `${o.dx / k}px ${o.dy / k}px`, scale: String(INTRO_SCALE) }, { translate: '0px 0px', scale: '1' }],
+          { duration: durations[0], delay: delays[0], easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'backwards' },
+        )
+      }
+    }, FLOAT_AT)
+    const revealT = setTimeout(() => {
+      introPending = false
+      try { sessionStorage.setItem(INTRO_KEY, '1') } catch { /* private mode */ }
+      root.style.overflow = ''
+      root.classList.remove('work-intro')
+      root.classList.add('work-intro-reveal')
+      setRevealed(true)
+    }, REVEAL_AT)
+    const doneT = setTimeout(() => root.classList.remove('work-intro-reveal'), REVEAL_AT + 900)
+
+    return () => {
+      clearTimeout(floatT); clearTimeout(revealT); clearTimeout(doneT)
+      flyA?.cancel()
+      root.classList.remove('work-intro', 'work-intro-reveal')
+      root.style.overflow = ''
+      el.style.transition = ''
+      el.style.transform = ''
+      el.style.transformOrigin = ''
+    }
+  }, [intro])
 
   useLayoutEffect(() => {
     const id = setTimeout(() => setLoaded(true), 50)
@@ -78,9 +188,9 @@ export default function WorkPageV4() {
     if (!initialTime && time) setInitialTime(time)
   }, [time, initialTime])
 
-  const [taglineTyped]           = useTypewriter('A product designer shaping AI and emerging tech into experiences that spark wonder.', 320, 36)
-  const [locationTyped]          = useTypewriter('Los Angeles, CA', 530, 46)
-  const [timeTyped, timeDone]    = useTypewriter(initialTime, 740, 46)
+  const [taglineTyped]           = useTypewriter('A product designer shaping AI and emerging tech into experiences that spark wonder.', introOffset + 320, 36)
+  const [locationTyped]          = useTypewriter('Los Angeles, CA', introOffset + 530, 46)
+  const [timeTyped, timeDone]    = useTypewriter(initialTime, introOffset + 740, 46)
   const displayedTime = timeDone ? time : timeTyped
 
   useEffect(() => {
@@ -90,6 +200,7 @@ export default function WorkPageV4() {
   }, [])
 
   useEffect(() => {
+    if (!revealed) return
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.v4-card'))
     if (!cards.length) return
     const mountTime = Date.now()
@@ -106,7 +217,7 @@ export default function WorkPageV4() {
     }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' })
     cards.forEach(el => obs.observe(el))
     return () => obs.disconnect()
-  }, [])
+  }, [revealed])
 
   useEffect(() => {
     const svgIcon = aIconSvgRef.current
@@ -143,11 +254,20 @@ export default function WorkPageV4() {
       { duration: POP_DURATION, delay: delays[0], easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)', fill: 'backwards' },
     )
 
-    return () => { popA?.cancel(); cleanupA(); cleanupN() }
+    flyNthonyRef.current = cleanupN.fly
+
+    return () => { popA?.cancel(); cleanupA(); cleanupN(); flyNthonyRef.current = null }
   }, [])
 
   return (
     <div className="v4" style={{ position: 'relative' }}>
+      {/* Intro backdrop: white, then the page colour grows out from the centre.
+          Removed once the page reveals (it's fully page-coloured by then). */}
+      {intro && !revealed && (
+        <div className="v4-intro-bg" aria-hidden="true">
+          <div className="v4-intro-bg__circle" />
+        </div>
+      )}
       <Mascot />
       {/* Main */}
       <main
@@ -157,9 +277,10 @@ export default function WorkPageV4() {
         {/* Header */}
         <div className="v4-header">
           <div
+            ref={nameRef}
             className="v4-name"
             aria-label="Anthony"
-            style={{
+            style={intro ? undefined : {
               transform: loaded ? 'scale(1)' : 'scale(0.75)',
               transition: 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)',
             }}
@@ -180,7 +301,7 @@ export default function WorkPageV4() {
 
           <p className="v4-tagline">{taglineTyped}</p>
 
-          <div className="v4-meta">
+          <div className="v4-meta" style={{ opacity: revealed ? 1 : 0, transition: 'opacity 0.4s ease' }}>
             <span className="v4-meta__item">
               <img src={iconLocation} alt="" className="v4-meta__icon" />
               {locationTyped}

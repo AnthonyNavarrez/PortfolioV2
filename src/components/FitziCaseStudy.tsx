@@ -34,6 +34,7 @@ import marketingFitziSorts     from '../assets/fitzi/marketing-fitzi-sorts.png'
 import marketingYourAvatar     from '../assets/fitzi/marketing-your-avatar.png'
 
 import Reveal from './Reveal'
+import './CaseStudyTokens.css'
 import './FitziCaseStudy.css'
 
 const MARKETING = [

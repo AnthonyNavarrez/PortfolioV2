@@ -1,8 +1,8 @@
 /* ── Page shell ── */
 .gc-page {
   min-height: 100vh;
-  background: #f2f2f2;
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--cs-bg);
+  font-family: var(--cs-font);
   text-align: left;
   width: 100vw;
   margin-left: calc(50% - 50vw);
@@ -10,15 +10,17 @@
 
 /* ── Main ── */
 .gc-main {
-  padding: 43px 180px 100px 180px;
+  padding: 43px 150px 100px 150px;
 }
 
 /* ── Content column ── */
 .gc-content {
   display: flex;
   flex-direction: column;
-  gap: 86px;
-  max-width: 680px;
+  gap: var(--cs-content-gap);
+  /* Same column as Work / Designs / About: 1126px root − 2×150px padding,
+     widened on large monitors like those pages (--bigscreen-zoom). */
+  max-width: calc(826px * var(--bigscreen-zoom));
   margin: 0 auto;
 }
 
@@ -31,12 +33,12 @@
 
 /* ── Typography ── */
 .gc-title {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 38px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.8px;
-  color: #252530;
+  font-family: var(--cs-font);
+  font-size: var(--cs-title-size);
+  font-weight: var(--cs-title-weight);
+  line-height: var(--cs-title-lh);
+  letter-spacing: var(--cs-title-ls);
+  color: var(--cs-ink);
   margin: 0;
 }
 
@@ -48,35 +50,35 @@
 }
 
 .gc-tagline {
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-tagline-size);
+  font-weight: var(--cs-tagline-weight);
+  line-height: var(--cs-tagline-lh);
+  color: var(--cs-muted);
   margin: 0;
 }
 
 .gc-h2 {
-  font-size: 30px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.5px;
-  color: #252530;
+  font-size: var(--cs-h2-size);
+  font-weight: var(--cs-h2-weight);
+  line-height: var(--cs-h2-lh);
+  letter-spacing: var(--cs-h2-ls);
+  color: var(--cs-ink);
   margin: 0;
 }
 
 .gc-label {
-  font-size: 11.5px;
-  font-weight: 510;
-  letter-spacing: 0.5px;
-  color: #252530;
+  font-size: var(--cs-label-size);
+  font-weight: var(--cs-label-weight);
+  letter-spacing: var(--cs-label-ls);
+  color: var(--cs-ink);
   margin: 0;
 }
 
 .gc-body {
-  font-size: 15.3px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-body-size);
+  font-weight: var(--cs-body-weight);
+  line-height: var(--cs-body-lh);
+  color: var(--cs-muted);
   margin: 0;
 }
 
@@ -89,7 +91,8 @@
 .gc-overview {
   position: relative;
   width: 100%;
-  height: 400px;
+  /* Scaled with the content column (680 → 826px wide): 400px → 486px. */
+  height: calc(486px * var(--bigscreen-zoom));
   border-radius: 12px;
   overflow: hidden;
   flex-shrink: 0;
@@ -152,9 +155,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 15.3px;
-  font-weight: 510;
-  color: #252530;
+  font-size: var(--cs-meta-label-size);
+  font-weight: var(--cs-meta-label-weight);
+  color: var(--cs-ink);
 }
 
 .gc-meta__icon {
@@ -164,10 +167,10 @@
 }
 
 .gc-meta__value {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-meta-value-size);
+  font-weight: var(--cs-meta-value-weight);
+  line-height: var(--cs-meta-value-lh);
+  color: var(--cs-muted);
   margin: 0;
 }
 
@@ -175,7 +178,7 @@
 .gc-section {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--cs-section-gap);
 }
 
 /* ── Pain point cards ── */
@@ -199,18 +202,18 @@
 }
 
 .gc-pain-card__title {
-  font-size: 17px;
-  font-weight: 600;
+  font-size: var(--cs-h4-size);
+  font-weight: var(--cs-h4-weight);
   color: #f8fafd;
   margin: 0;
-  line-height: 1.3;
+  line-height: var(--cs-h4-lh);
 }
 
 .gc-pain-card__body {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-body-size);
+  font-weight: var(--cs-body-weight);
+  line-height: var(--cs-body-lh);
+  color: var(--cs-muted);
   margin: 0;
   padding: 20px;
   flex: 1;
@@ -316,18 +319,19 @@
 }
 
 .gc-step-row__title {
-  font-size: 20px;
-  font-weight: 600;
-  color: #252530;
+  font-size: var(--cs-h3-size);
+  font-weight: var(--cs-h3-weight);
+  color: var(--cs-ink);
   margin: 0;
-  line-height: 1.3;
+  line-height: var(--cs-h3-lh);
+  letter-spacing: normal;
 }
 
 .gc-step-row__body {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-body-size);
+  font-weight: var(--cs-body-weight);
+  line-height: var(--cs-body-lh);
+  color: var(--cs-muted);
   margin: 0;
 }
 
@@ -359,16 +363,16 @@
 
 .gc-table__cell {
   padding: 14px 16px;
-  font-size: 13.5px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-table-cell-size);
+  font-weight: var(--cs-table-cell-weight);
+  line-height: var(--cs-table-cell-lh);
+  color: var(--cs-muted);
 }
 
 .gc-table__cell--head {
-  font-weight: 510;
-  color: #252530;
-  font-size: 13px;
+  font-weight: var(--cs-table-head-weight);
+  color: var(--cs-ink);
+  font-size: var(--cs-table-head-size);
   text-align: center;
 }
 
@@ -388,23 +392,25 @@
 
 /* ── Audience rows ── */
 .gc-audience__label {
-  font-size: 20px;
-  font-weight: 600;
-  color: #252530;
+  font-size: var(--cs-h3-size);
+  font-weight: var(--cs-h3-weight);
+  color: var(--cs-ink);
   padding: 20px 24px;
   flex-shrink: 0;
   width: 180px;
   align-self: flex-start;
   margin-top: 4px;
+  line-height: var(--cs-h3-lh);
+  letter-spacing: normal;
 }
 
 .gc-audience__benefit {
   flex: 1;
   padding: 20px 24px;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-meta-value-size);
+  font-weight: var(--cs-meta-value-weight);
+  line-height: var(--cs-meta-value-lh);
+  color: var(--cs-muted);
 }
 
 .gc-table-wrap + .gc-callout {
@@ -422,17 +428,19 @@
 }
 
 .gc-callout__title {
-  font-size: 20px;
-  font-weight: 600;
-  color: #252530;
+  font-size: var(--cs-h3-size);
+  font-weight: var(--cs-h3-weight);
+  color: var(--cs-ink);
   margin: 0;
+  line-height: var(--cs-h3-lh);
+  letter-spacing: normal;
 }
 
 .gc-callout__body {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-body-size);
+  font-weight: var(--cs-body-weight);
+  line-height: var(--cs-body-lh);
+  color: var(--cs-muted);
   margin: 0;
 }
 
@@ -463,19 +471,19 @@
 }
 
 .gc-north-star__body {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-body-size);
+  font-weight: var(--cs-body-weight);
+  line-height: var(--cs-body-lh);
+  color: var(--cs-muted);
   margin: 0;
 }
 
 /* ── Footnote ── */
 .gc-footnote {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-meta-value-size);
+  font-weight: var(--cs-meta-value-weight);
+  line-height: var(--cs-meta-value-lh);
+  color: var(--cs-muted);
   margin: 0;
 }
 

@@ -1,8 +1,8 @@
 /* ── Page shell ── */
 .mc-page {
   min-height: 100vh;
-  background: #f2f2f2;
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--cs-bg);
+  font-family: var(--cs-font);
   text-align: left;
   width: 100vw;
   margin-left: calc(50% - 50vw);
@@ -10,15 +10,17 @@
 
 /* ── Main ── */
 .mc-main {
-  padding: 43px 180px 100px 180px;
+  padding: 43px 150px 100px 150px;
 }
 
 /* ── Content column ── */
 .mc-content {
   display: flex;
   flex-direction: column;
-  gap: 86px;
-  max-width: 680px;
+  gap: var(--cs-content-gap);
+  /* Same column as Work / Designs / About: 1126px root − 2×150px padding,
+     widened on large monitors like those pages (--bigscreen-zoom). */
+  max-width: calc(826px * var(--bigscreen-zoom));
   margin: 0 auto;
 }
 
@@ -31,37 +33,37 @@
 
 /* ── Typography ── */
 .mc-title {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 54px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -1px;
-  color: #353535;
+  font-family: var(--cs-font);
+  font-size: var(--cs-title-size);
+  font-weight: var(--cs-title-weight);
+  line-height: var(--cs-title-lh);
+  letter-spacing: var(--cs-title-ls);
+  color: var(--cs-ink);
   margin: 0;
 }
 
 .mc-tagline {
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-tagline-size);
+  font-weight: var(--cs-tagline-weight);
+  line-height: var(--cs-tagline-lh);
+  color: var(--cs-muted);
   margin: 0;
 }
 
 .mc-h2 {
-  font-size: 27px;
-  font-weight: 590;
-  line-height: 1.25;
-  letter-spacing: -0.5px;
-  color: #353535;
+  font-size: var(--cs-h2-size);
+  font-weight: var(--cs-h2-weight);
+  line-height: var(--cs-h2-lh);
+  letter-spacing: var(--cs-h2-ls);
+  color: var(--cs-ink);
   margin: 0;
 }
 
 .mc-label {
-  font-size: 11.9px;
-  font-weight: 510;
-  letter-spacing: 0.3px;
-  color: #62626e;
+  font-size: var(--cs-label-size);
+  font-weight: var(--cs-label-weight);
+  letter-spacing: var(--cs-label-ls);
+  color: var(--cs-ink);
   margin: 0;
 }
 
@@ -70,18 +72,20 @@
 }
 
 .mc-body {
-  font-size: 15.3px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-body-size);
+  font-weight: var(--cs-body-weight);
+  line-height: var(--cs-body-lh);
+  color: var(--cs-muted);
   margin: 0;
 }
 
 .mc-subsection-h {
-  font-size: 18.7px;
-  font-weight: 510;
-  color: #353535;
+  font-size: var(--cs-h3-size);
+  font-weight: var(--cs-h3-weight);
+  color: var(--cs-ink);
   margin: 0;
+  line-height: var(--cs-h3-lh);
+  letter-spacing: normal;
 }
 
 /* ── Hero card ── */
@@ -222,9 +226,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 17px;
-  font-weight: 510;
-  color: #353535;
+  font-size: var(--cs-meta-label-size);
+  font-weight: var(--cs-meta-label-weight);
+  color: var(--cs-ink);
 }
 
 .mc-meta__icon {
@@ -234,11 +238,11 @@
 }
 
 .mc-meta__value {
-  font-size: 15.3px;
-  font-weight: 400;
-  color: #62626e;
+  font-size: var(--cs-meta-value-size);
+  font-weight: var(--cs-meta-value-weight);
+  color: var(--cs-muted);
   margin: 0;
-  line-height: 1.45;
+  line-height: var(--cs-meta-value-lh);
 }
 
 /* ── Problem section ── */
@@ -272,18 +276,18 @@
 }
 
 .mc-pain-card__title {
-  font-size: 17px;
-  font-weight: 510;
-  line-height: 1.3;
-  color: #353535;
+  font-size: var(--cs-h4-size);
+  font-weight: var(--cs-h4-weight);
+  line-height: var(--cs-h4-lh);
+  color: var(--cs-ink);
   margin: 0 0 auto;
 }
 
 .mc-pain-card__body {
-  font-size: 13.6px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #62626e;
+  font-size: var(--cs-body-size);
+  font-weight: var(--cs-body-weight);
+  line-height: var(--cs-body-lh);
+  color: var(--cs-muted);
   margin: 14px 0 0;
 }
 
@@ -388,7 +392,7 @@
   padding: 7px 14px;
   font-size: 11.9px;
   font-weight: 510;
-  color: #353535;
+  color: var(--cs-ink);
   line-height: 1;
 }
 
@@ -396,7 +400,7 @@
 .mc-section {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--cs-section-gap);
 }
 
 /* ── Journey table ── */
@@ -412,9 +416,9 @@
   background: #dbdbe0;
   padding: 14px 18px;
   gap: 0;
-  font-size: 12.75px;
-  font-weight: 590;
-  color: #353535;
+  font-size: var(--cs-table-head-size);
+  font-weight: var(--cs-table-head-weight);
+  color: var(--cs-ink);
   column-gap: 0;
 }
 
@@ -427,10 +431,11 @@
   display: grid;
   grid-template-columns: 230px 272px 1fr;
   padding: 20px 18px;
-  font-size: 13.6px;
-  line-height: 1.44;
-  color: #62626e;
+  font-size: var(--cs-table-cell-size);
+  line-height: var(--cs-table-cell-lh);
+  color: var(--cs-muted);
   border-top: 0.85px solid #cfcfd4;
+  font-weight: var(--cs-table-cell-weight);
 }
 
 .mc-journey-table__row--alt {
@@ -442,7 +447,7 @@
 }
 
 .mc-journey-table__action {
-  color: #353535;
+  color: var(--cs-ink);
 }
 
 /* ── Design system ── */
@@ -499,7 +504,7 @@
   font-size: 48px;
   letter-spacing: 0.5px;
   line-height: 1.2;
-  color: #353535;
+  color: var(--cs-ink);
   margin: 0;
 }
 
@@ -507,7 +512,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 24px;
   font-weight: 600;
-  color: #353535;
+  color: var(--cs-ink);
   margin: 0;
 }
 
@@ -527,7 +532,7 @@
   transition: color 0.15s;
 }
 
-.mc-back-to-top:hover { color: #353535; }
+.mc-back-to-top:hover { color: var(--cs-ink); }
 @media (max-width: 640px) {
   .mc-main {
     padding: 70px 20px 60px;

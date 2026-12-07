@@ -9,10 +9,20 @@
 
 
 /* ── Main ─────────────────────────────────────────────────── */
+/* Work page only: a wider content column (1000px, other pages use 826px).
+   It breaks out of #root's 1126px and stays centred in the viewport, but the
+   left padding never drops below 200px so the 180px fixed nav stays clear —
+   on narrower laptops the column shrinks and shifts slightly right instead. */
 .v4-main {
-  width: 100%;
-  padding: 131px 150px 100px 150px;
+  --v4-content: 1000px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 180px max(40px, (100vw - var(--v4-content)) / 2) 100px max(200px, (100vw - var(--v4-content)) / 2);
   box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .v4-main { padding-left: 40px; padding-right: 40px; }  /* nav hidden */
 }
 
 /* Large monitors: scale the whole main column (header + project grid) up
@@ -24,8 +34,11 @@
 @media (min-width: 1600px) {
   .v4-main {
     zoom: var(--bigscreen-zoom);
-    width: 1126px;
-    margin-left: calc(1126px * (1 - var(--bigscreen-zoom)) / (2 * var(--bigscreen-zoom)));
+    /* 1000px content + 150px padding each side, centred against #root (1126px) */
+    width: 1300px;
+    padding-left: 150px;
+    padding-right: 150px;
+    margin-left: calc((1126px - 1300px * var(--bigscreen-zoom)) / (2 * var(--bigscreen-zoom)));
   }
 }
 
@@ -79,20 +92,22 @@
   display: flex;
   gap: 82px;
   align-items: center;
+  margin-top: -15px; /* sits closer under the tagline (header gap is 14px) */
 }
 
 .v4-meta__item {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 14px;
+  font-size: 12.5px;
   color: #62626e;
-  font-weight: 400;
+  font-weight: 500;
 }
 
+/* Icons are thickened in the SVGs themselves (stroke added to the outlines) */
 .v4-meta__icon {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   flex-shrink: 0;
 }
 
@@ -118,8 +133,15 @@
   transform: translateY(0);
 }
 
+/* Not yet faded in (e.g. during the first-visit name intro): invisible cards
+   mustn't be hoverable, or the custom cursor shows "view case study". */
+.v4-card:not(.v4-card--visible) {
+  pointer-events: none;
+}
+
 .v4-card__img-wrap {
-  height: 269px;
+  /* Scales with the column instead of a fixed 269px (same 3:2 shape as before) */
+  aspect-ratio: 3 / 2;
   border-radius: 5px;
   overflow: hidden;
   position: relative;
@@ -391,4 +413,57 @@
     justify-content: center;
     gap: 24px;
   }
+}
+
+/* ── First-visit intro (see WorkPageV4.tsx) ──────────────────
+   While the name plays alone in the centre, everything around it is hidden;
+   when it settles they fade in together. */
+html.work-intro .nav-sb,
+html.work-intro .nav-sb__back-mobile-bar,
+html.work-intro .nav-sb__mobile-footer,
+html.work-intro .nav-sb__mobile-topbar,
+html.work-intro .bottom-blur::before,
+html.work-intro .bottom-blur::after,
+html.work-intro .mascot,
+html.work-intro .v4-footer {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.work-intro-reveal .nav-sb,
+html.work-intro-reveal .nav-sb__back-mobile-bar,
+html.work-intro-reveal .nav-sb__mobile-footer,
+html.work-intro-reveal .nav-sb__mobile-topbar,
+html.work-intro-reveal .bottom-blur::before,
+html.work-intro-reveal .bottom-blur::after,
+html.work-intro-reveal .mascot,
+html.work-intro-reveal .v4-footer {
+  animation: work-intro-fade 0.8s ease both;
+}
+
+@keyframes work-intro-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Intro backdrop. Positioned at z-index 0 and placed before <main> in the DOM,
+   so the name (.v4-name is position: relative) paints above it. */
+.v4-intro-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #fff;
+  pointer-events: none;
+}
+
+.v4-intro-bg__circle {
+  position: absolute;
+  inset: 0;
+  background: #f8f8f8; /* page background (.v4) */
+  clip-path: circle(0% at 50% 50%);
+  animation: v4-intro-circle 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.5s forwards;
+}
+
+@keyframes v4-intro-circle {
+  to { clip-path: circle(75% at 50% 50%); } /* 71% reaches the corners */
 }
