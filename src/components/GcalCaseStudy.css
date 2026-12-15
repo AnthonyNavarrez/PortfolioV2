@@ -20,7 +20,7 @@
   gap: var(--cs-content-gap);
   /* Same column as Work / Designs / About: 1126px root − 2×150px padding,
      widened on large monitors like those pages (--bigscreen-zoom). */
-  max-width: calc(826px * var(--bigscreen-zoom));
+  max-width: calc(740px * var(--bigscreen-zoom));
   margin: 0 auto;
 }
 
@@ -91,7 +91,7 @@
 .gc-overview {
   position: relative;
   width: 100%;
-  /* Scaled with the content column (680 → 826px wide): 400px → 486px. */
+  /* Scaled with the content column (680 → 740px wide): 400px → 486px. */
   height: calc(486px * var(--bigscreen-zoom));
   border-radius: 12px;
   overflow: hidden;
