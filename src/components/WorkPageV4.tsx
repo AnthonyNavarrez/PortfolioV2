@@ -188,7 +188,7 @@ export default function WorkPageV4() {
     if (!initialTime && time) setInitialTime(time)
   }, [time, initialTime])
 
-  const [taglineTyped]           = useTypewriter('A product designer shaping AI and emerging tech into experiences that spark wonder.', introOffset + 320, 36)
+  const [taglineTyped, taglineDone] = useTypewriter('A product designer leveraging AI and emerging tech into experiences full of whimsy.', introOffset + 320, 36)
   const [locationTyped]          = useTypewriter('Los Angeles, CA', introOffset + 530, 46)
   const [timeTyped, timeDone]    = useTypewriter(initialTime, introOffset + 740, 46)
   const displayedTime = timeDone ? time : timeTyped
@@ -299,7 +299,21 @@ export default function WorkPageV4() {
             />
           </div>
 
-          <p className="v4-tagline">{taglineTyped}</p>
+          <p className="v4-tagline">
+            {(() => {
+              if (!taglineDone) return taglineTyped
+              const word = 'whimsy'
+              const idx = taglineTyped.indexOf(word)
+              if (idx === -1) return taglineTyped
+              return <>
+                {taglineTyped.slice(0, idx)}
+                {word.split('').map((ch, i) => (
+                  <span key={i} className="v4-tagline__letter" style={{ animationDelay: `${i * 60}ms` }}>{ch}</span>
+                ))}
+                {taglineTyped.slice(idx + word.length)}
+              </>
+            })()}
+          </p>
 
           <div className="v4-meta" style={{ opacity: revealed ? 1 : 0, transition: 'opacity 0.4s ease' }}>
             <span className="v4-meta__item">

@@ -1,5 +1,14 @@
 /* ── Load animations ─────────────────────────────────────── */
 
+@keyframes v4-letter-bounce {
+  0%, 100% { transform: translateY(0); }
+  40%       { transform: translateY(-7px); }
+}
+.v4-tagline__letter {
+  display: inline-block;
+  animation: v4-letter-bounce 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
 /* ── Page shell ───────────────────────────────────────────── */
 .v4 {
   min-height: 100vh;
