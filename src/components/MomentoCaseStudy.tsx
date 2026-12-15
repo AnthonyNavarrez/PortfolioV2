@@ -42,6 +42,7 @@ const SWATCHES = [
 
 function MomentoCaseStudy() {
   useSections([
+    { id: 'mc-intro',    label: 'Intro' },
     { id: 'mc-problem',  label: 'Problem' },
     { id: 'mc-solution', label: 'Solution' },
     { id: 'mc-journeys', label: 'User Journeys' },
@@ -55,12 +56,9 @@ function MomentoCaseStudy() {
         <div className="mc-content">
 
           {/* ── Title + Hero + Problem ── */}
-          <div className="mc-top-group">
-            <Reveal><h1 className="mc-title">Momento</h1></Reveal>
-            <Reveal delay={0.05}><p className="mc-tagline">A map-based photo journal that connects personal memories with local discovery.</p></Reveal>
-
+          <div id="mc-intro" className="mc-top-group">
             {/* Hero card */}
-            <Reveal delay={0.1}>
+            <Reveal instant>
               <div className="mc-hero">
                 <div className="mc-hero__map" aria-hidden="true">
                   <img src={momentoBg} alt="" className="mc-hero__map-img" />
@@ -81,9 +79,10 @@ function MomentoCaseStudy() {
                 </div>
               </div>
             </Reveal>
+            <Reveal instant><h1 className="mc-title">Momento</h1></Reveal>
 
             {/* Meta description */}
-            <Reveal delay={0.05}>
+            <Reveal instant>
               <div className="mc-meta">
                 <div className="mc-meta__item">
                   <div className="mc-meta__label">
@@ -120,30 +119,33 @@ function MomentoCaseStudy() {
               </div>
             </Reveal>
 
-            {/* Problem */}
-            <section id="mc-problem" className="mc-problem">
-              <Reveal><p className="mc-label">PROBLEM</p></Reveal>
-              <Reveal delay={0.05}><h2 className="mc-h2">Photos capture moments. Places get lost.</h2></Reveal>
-              <Reveal delay={0.08}>
-                <p className="mc-body">
-                  We take more photos than ever, yet they tell us almost nothing about where we've been.
-                  People expected to take about 2.1 trillion photos in 2025, 94% of them on phones.
-                  Meanwhile, finding where to go next is handed to feeds built for engagement, not accuracy.
-                </p>
-              </Reveal>
-              <div className="mc-pain-points">
-                {PROBLEMS.map((p, i) => (
-                  <Reveal key={p.num} delay={i * 0.08}>
-                    <div className="mc-pain-card">
-                      <p className="mc-pain-card__num">{p.num} •</p>
-                      <p className="mc-pain-card__title">{p.title}</p>
-                      <p className="mc-pain-card__body">{p.body}</p>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </section>
           </div>
+
+          <hr style={{ border: 'none', borderTop: '1px solid #DDDDDD', margin: '-56px 0' }} />
+
+          {/* Problem */}
+          <section id="mc-problem" className="mc-problem">
+            <Reveal><p className="mc-label">PROBLEM</p></Reveal>
+            <Reveal delay={0.05}><h2 className="mc-h2">Photos capture moments. Places get lost.</h2></Reveal>
+            <Reveal delay={0.08}>
+              <p className="mc-body">
+                We take more photos than ever, yet they tell us almost nothing about where we've been.
+                People expected to take about 2.1 trillion photos in 2025, 94% of them on phones.
+                Meanwhile, finding where to go next is handed to feeds built for engagement, not accuracy.
+              </p>
+            </Reveal>
+            <div className="mc-pain-points">
+              {PROBLEMS.map((p, i) => (
+                <Reveal key={p.num} delay={i * 0.08}>
+                  <div className="mc-pain-card">
+                    <p className="mc-pain-card__num">{p.num} •</p>
+                    <p className="mc-pain-card__title">{p.title}</p>
+                    <p className="mc-pain-card__body">{p.body}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
 
           {/* ── Solution ── */}
           <section id="mc-solution" className="mc-solution">

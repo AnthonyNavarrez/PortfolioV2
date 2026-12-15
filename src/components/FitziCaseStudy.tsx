@@ -46,6 +46,7 @@ const MARKETING = [
 
 function FitziCaseStudy() {
   useSections([
+    { id: 'fc-intro',       label: 'Intro' },
     { id: 'fc-problem',     label: 'Problem & Solution' },
     { id: 'fc-wireframes',  label: 'Wireframing' },
     { id: 'fc-competitive', label: 'Competitive Refs' },
@@ -60,18 +61,17 @@ function FitziCaseStudy() {
         <div className="fc-content">
 
           {/* ── Overview ── */}
-          <div className="fc-overview">
-            <Reveal><h1 className="fc-title">Fitzi</h1></Reveal>
-            <Reveal delay={0.05}><p className="fc-tagline">An AI-powered digital wardrobe. You stay the stylist.</p></Reveal>
-            <Reveal delay={0.1}>
+          <div id="fc-intro" className="fc-overview">
+            <Reveal instant>
               <div className="fc-hero">
                 <img src={heroBg} alt="Fitzi app" className="fc-hero__img" />
               </div>
             </Reveal>
+            <Reveal instant><h1 className="fc-title">AI Powered Digital Wardrobe</h1></Reveal>
           </div>
 
           {/* ── Meta ── */}
-          <Reveal delay={0.05}>
+          <Reveal instant>
             <div className="fc-meta">
               <div className="fc-meta__item">
                 <div className="fc-meta__label">
@@ -106,6 +106,8 @@ function FitziCaseStudy() {
               </div>
             </div>
           </Reveal>
+
+          <hr style={{ border: 'none', borderTop: '1px solid #DDDDDD', margin: '-56px 0' }} />
 
           {/* ── 01 Problem & Solution ── */}
           <section id="fc-problem" className="fc-section">

@@ -10,7 +10,7 @@ import aIconOutlines from '../assets/v4/a-icon-outlines.json'
 import iconLocation from '../assets/v4/icon-location.svg'
 import iconClock    from '../assets/v4/icon-clock.svg'
 
-import HomieAnimation from './HomieAnimation'
+import videoHomie     from '../assets/homebody-cs/Homie thumbnail.mp4'
 import GCalAnimation  from './GCalAnimation'
 import coverMomento   from '../assets/v4/cover-momento.png'
 import coverFitzi     from '../assets/v4/cover-fitzi.png'
@@ -22,7 +22,7 @@ import './WorkPageV4.css'
 
 type ProjectAnimation = React.ComponentType
 const PROJECTS: { title: string; titleSuffix: string; desc: string; cover?: string; video?: string; animation?: ProjectAnimation; href: string }[] = [
-  { title: 'Homie',                   titleSuffix: '',             desc: 'Mobile app digitizing your household, facilitating roommates lives', animation: HomieAnimation,                     href: '/homie'    },
+  { title: 'Homie',                   titleSuffix: '',             desc: 'Mobile app digitizing your household, facilitating roommates lives', video: videoHomie,                             href: '/homie'    },
   { title: 'Google Calendar Polling', titleSuffix: '| concept',   desc: 'Turning speculative plans into scheduled events',                    animation: GCalAnimation,                      href: '/gcal'     },
   { title: 'Fitzi',                   titleSuffix: '| AI Startup', desc: 'AI-powered digital wardrobe, style a personalized avatar',           cover: coverFitzi,                             href: '/fitzi'    },
   { title: 'Homebody',                titleSuffix: '',             desc: 'Survive each night, protect your base, explore the map',             video: videHomebody,                           href: '/homebody' },
@@ -330,6 +330,7 @@ export default function WorkPageV4() {
                       className="v4-card__img"
                       autoPlay
                       muted
+                      loop
                       playsInline
                       onLoadedMetadata={e => { e.currentTarget.currentTime = 2 }}
                       onTimeUpdate={e => { const v = e.currentTarget; if (v.currentTime >= 10) v.currentTime = 2 }}

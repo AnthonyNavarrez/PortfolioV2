@@ -61,6 +61,7 @@ function HomebodyCaseStudy() {
   const [combat, resources, crafting, building, biome1, biome2] = homebodyClips
 
   useSections([
+    { id: 'hb-intro',      label: 'Intro' },
     { id: 'hb-game-loop',  label: 'The Game Loop' },
     { id: 'hb-pain-points', label: 'Pain Points' },
     { id: 'hb-process',    label: 'Process' },
@@ -75,16 +76,15 @@ function HomebodyCaseStudy() {
         <div className="hb-content">
 
           {/* ── Overview ── */}
-          <div className="hb-overview">
-            <Reveal><h1 className="hb-title">Homebody</h1></Reveal>
-            <Reveal delay={0.05}><p className="hb-tagline">A cozy world. A home worth defending.</p></Reveal>
-            <Reveal delay={0.1}>
+          <div id="hb-intro" className="hb-overview">
+            <Reveal instant>
               <div className="hb-hero">
                 <GameVideo src={homebodyOverviewVideo} poster={homebodyOverviewPoster} label="Homebody gameplay: bow combat" />
               </div>
             </Reveal>
+            <Reveal instant><h1 className="hb-title">Homebody</h1></Reveal>
 
-            <Reveal delay={0.05}>
+            <Reveal instant>
               <div className="hb-meta">
                 <div className="hb-meta__item">
                   <div className="hb-meta__label">
@@ -120,6 +120,8 @@ function HomebodyCaseStudy() {
               </div>
             </Reveal>
           </div>
+
+          <hr style={{ border: 'none', borderTop: '1px solid #DDDDDD', margin: '-56px 0' }} />
 
           {/* ── 01 · The game loop ── */}
           <section id="hb-game-loop" className="hb-section">

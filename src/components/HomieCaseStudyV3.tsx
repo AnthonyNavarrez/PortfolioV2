@@ -19,12 +19,12 @@ import './CaseStudyTokens.css'
 import './HomieCaseStudyV3.css'
 
 const FEATURES = [
-  { title: 'Onboarding',     video: homieOnboarding, body: 'Get started with the app by setting up your account. Create a new household and invite roommates with a room code, or join an existing Room. Customize your name and your household name.' },
-  { title: 'Dashboard',      video: homieDashboard,  body: 'Each feature shows up as a widget with one glanceable line: "Your chore this week: bathroom," "Milk expires in 2 days," "Game night Monday 7pm." The most important information is readable in two seconds without opening anything.' },
-  { title: 'Shopping List',  video: homieShoping,    body: "Each request holds an item name, who it's for, due date, type (grocery, cleaning, etc), who claimed it, and a note. The list sorts by urgency. Bought items go into a purchase history." },
-  { title: 'Pantry',         video: homiePantry,     body: 'Each item holds a name, quantity, expiration date, and a tag. Users can add items manually or by scanning barcodes. The overview sorts by soonest expiration.' },
-  { title: 'Chores',         video: homieChores,     body: 'Adding a chore takes a name, an assignee, due date, and a frequency. Chores can also be added to the household calendar. Completions are represented visually with a donut graph.' },
-  { title: 'Calendar',       video: homieCalendar,   body: 'Each event holds a name, date and time, recurrence, and notes. The calendar has a week and month view. Tapping an event opens a detail sheet — the owner sees Edit, everyone else sees details.' },
+  { title: 'Onboarding',     video: homieOnboarding, body: 'Create an account. Create/join a household, invite roommates with a code. Customize your account and household.' },
+  { title: 'Dashboard',      video: homieDashboard,  body: 'Tap a widget to open a feature: Chores, Events, Shopping, Recent activity.' },
+  { title: 'Shopping List',  video: homieShoping,    body: 'Shopping items lists who it\'s for, due date, type, who bought it, and optional note. Sorts by urgency. Record pricing and purchase history.' },
+  { title: 'Pantry',         video: homiePantry,     body: 'Items have quantity, expiration date, and a tag. Users can add items manually or scan product barcodes. Sorts by expiration.' },
+  { title: 'Chores',         video: homieChores,     body: 'Chores have a name, assignees, due date, and frequency. Can be added to Calendar.' },
+  { title: 'Calendar',       video: homieCalendar,   body: 'Events have names, date, time, recurrence, and notes. Toggle monthly-weekly view. Owner can edit, everyone only views.' },
 ]
 
 function HomieCaseStudyV3() {
@@ -47,10 +47,7 @@ function HomieCaseStudyV3() {
 
           {/* ── Hero ── */}
           <section id="intro" className="cs-section">
-            <Reveal><h1 className="cs-title">Homie</h1></Reveal>
-            <Reveal delay={0.05}><p className="cs-subtitle">A digital household facilitating roommate coordination</p></Reveal>
-
-            <Reveal delay={0.1}>
+            <Reveal instant>
               <div className="cs-hero-image cs-hero-image--intro">
                 <img src={appShowcase} alt="Homie app showcase" className="cs-hero-image__bg" />
                 <div className="cs-phone-wrap">
@@ -59,7 +56,9 @@ function HomieCaseStudyV3() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.05}>
+            <Reveal instant><h1 className="cs-title">Facilitating Roommate Coordination</h1></Reveal>
+
+            <Reveal instant>
               <div className="cs-meta">
                 <div className="cs-meta__item">
                   <div className="cs-meta__label">
@@ -81,7 +80,7 @@ function HomieCaseStudyV3() {
                     <img src={iconUsers} alt="" />
                     <span>Team</span>
                   </div>
-                  <p>2 Product Managers</p>
+                  <p>2 PM's</p>
                   <p>4 Designers</p>
                   <p>3 Developers</p>
                 </div>
@@ -97,6 +96,8 @@ function HomieCaseStudyV3() {
             </Reveal>
           </section>
 
+          <hr style={{ border: 'none', borderTop: '1px solid #DDDDDD', margin: '-56px 0' }} />
+
           {/* ── The Problem ── */}
           <section id="problem" className="cs-section">
             <Reveal><p className="cs-eyebrow">THE PROBLEM</p></Reveal>
@@ -104,28 +105,19 @@ function HomieCaseStudyV3() {
             <div className="cs-problem">
               <div className="cs-problem__left">
                 <h2 className="cs-h2">Conflict stems from poor communication &amp; confusion</h2>
-                <p className="cs-body">
-                  As college students, we've heard of and even experienced first-hand, countless roommate struggles.
-                  <br /><br />
-                  Roommate conflict usually stem from poor communication and confusion.
-                  <br /><br />
-                  Most students manage their roommate situation through scattered text messages and assumptions leading to tension, forgotten responsibilities, wasted food, and even arguments.
-                </p>
-              </div>
-              <div className="cs-problem__right">
-                <p className="cs-body cs-body--white">We surveyed 65+ college students</p>
-                <div className="cs-stats">
-                  <div className="cs-stat-card">
-                    <span className="cs-stat-card__number">92%</span>
-                    <p className="cs-stat-card__label">had never used an app to manage their living situation</p>
+                <p className="cs-body">As college students, we've heard of and even experienced first-hand, countless roommate struggles.<br />Roommate conflict usually stem from poor communication and confusion. Most students manage their roommate situation through scattered text messages and assumptions leading to tension, forgotten responsibilities, wasted food, and even arguments.</p>
+                <div className="cs-survey-cards">
+                  <div className="cs-survey-card cs-survey-card--1">
+                    <span className="cs-survey-card__stat">92%</span>
+                    <p className="cs-survey-card__label">Had never used an app to manage their living situation</p>
                   </div>
-                  <div className="cs-stat-card">
-                    <span className="cs-stat-card__number">77%</span>
-                    <p className="cs-stat-card__label">coordinate with roommates over iMessage or in person</p>
+                  <div className="cs-survey-card cs-survey-card--2">
+                    <span className="cs-survey-card__stat">72%</span>
+                    <p className="cs-survey-card__label">Coordinate with roommates over iMessage or in person</p>
                   </div>
-                  <div className="cs-stat-card cs-stat-card--tall">
-                    <p className="cs-stat-card__heading">Top Complaints</p>
-                    <p className="cs-stat-card__label">coordinate with roommates over iMessage or in person</p>
+                  <div className="cs-survey-card cs-survey-card--3">
+                    <span className="cs-survey-card__stat">Struggles</span>
+                    <p className="cs-survey-card__label">Communication, chore accountability, scheduling</p>
                   </div>
                 </div>
               </div>
@@ -163,20 +155,57 @@ function HomieCaseStudyV3() {
             <Reveal delay={0.08}>
             <div className="cs-personas">
               <div className="cs-persona-card">
-                <p className="cs-persona-card__name">Paola</p>
-                <p className="cs-body--muted">Paola is the social butterfly in the apartment. She has friends over most weekends and wants her roommates to feel included. Today she tried to coordinate over iMessage and hopes people see.</p>
-                <p className="cs-label">GOALS</p>
-                <p className="cs-body--muted">Give roommates a heads-up early, know if a plan is a problem before it happens, keep the shared space feeling shared</p>
-                <p className="cs-label">STRUGGLES</p>
-                <p className="cs-body--muted">messages get buried, no clear way to ask "is this okay?", finding out after the fact that someone was annoyed</p>
+                <div className="cs-persona-card__header">
+                  <div className="cs-persona-avatar cs-persona-avatar--teal">
+                    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="30" cy="22" r="12" fill="white" fillOpacity="0.9"/>
+                      <ellipse cx="30" cy="56" rx="22" ry="15" fill="white" fillOpacity="0.9"/>
+                    </svg>
+                  </div>
+                  <p className="cs-persona-card__name">Paola</p>
+                </div>
+                <p className="cs-body--muted">A social butterfly with friends over most weekends and wants her roommates to feel included. She tries to coordinate over iMessage and hopes people see.</p>
+                <div className="cs-persona-section">
+                  <div className="cs-persona-section__header">
+                    <span className="cs-persona-section__label">Goals</span>
+                    <div className="cs-persona-section__line" />
+                  </div>
+                  <p className="cs-body--muted">Give roommates a heads-up early, know if a plan is a problem before it happens, keep the shared space feeling shared</p>
+                </div>
+                <div className="cs-persona-section">
+                  <div className="cs-persona-section__header">
+                    <span className="cs-persona-section__label">Struggles</span>
+                    <div className="cs-persona-section__line" />
+                  </div>
+                  <p className="cs-body--muted">Messages get buried, no clear way to ask "is this okay?", finding out after the fact that someone was annoyed</p>
+                </div>
               </div>
+
               <div className="cs-persona-card">
-                <p className="cs-persona-card__name">Kathy</p>
-                <p className="cs-body--muted">Kathy is juggling a heavy course load and a part-time job. She doesn't want to police anyone, she just needs to know what's happening at home and when she can count on quiet.</p>
-                <p className="cs-label">GOALS</p>
-                <p className="cs-body--muted">Request quiet time for exams and interviews, remember her chore week without thinking about it, use her groceries before they expire</p>
-                <p className="cs-label">STRUGGLES</p>
-                <p className="cs-body--muted">Forgetting rotations, food going bad in the back of the fridge, feeling like the nag when she reminds people</p>
+                <div className="cs-persona-card__header">
+                  <div className="cs-persona-avatar cs-persona-avatar--purple">
+                    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="30" cy="22" r="12" fill="white" fillOpacity="0.9"/>
+                      <ellipse cx="30" cy="56" rx="22" ry="15" fill="white" fillOpacity="0.9"/>
+                    </svg>
+                  </div>
+                  <p className="cs-persona-card__name">Kathy</p>
+                </div>
+                <p className="cs-body--muted">Juggling a heavy course load and a part-time job. She doesn't want to police anyone, she just needs to know what's happening at home and when she can count on quiet.</p>
+                <div className="cs-persona-section">
+                  <div className="cs-persona-section__header">
+                    <span className="cs-persona-section__label">Goals</span>
+                    <div className="cs-persona-section__line" />
+                  </div>
+                  <p className="cs-body--muted">Request quiet time for exams and interviews, remember her chore week without thinking about it, use her groceries before they expire</p>
+                </div>
+                <div className="cs-persona-section">
+                  <div className="cs-persona-section__header">
+                    <span className="cs-persona-section__label">Struggles</span>
+                    <div className="cs-persona-section__line" />
+                  </div>
+                  <p className="cs-body--muted">Forgetting rotations, food going bad in the back of the fridge, feeling like the nag when she reminds people</p>
+                </div>
               </div>
             </div>
             </Reveal>

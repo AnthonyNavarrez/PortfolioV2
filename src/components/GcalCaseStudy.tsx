@@ -187,6 +187,7 @@ export default function GcalCaseStudy() {
   const [videoReady, setVideoReady] = useState(false)
 
   useSections([
+    { id: 'gc-intro',      label: 'Intro' },
     { id: 'gc-problem',    label: 'Problem' },
     { id: 'gc-solution',   label: 'Solution' },
     { id: 'gc-audience',   label: 'Target Audience' },
@@ -201,17 +202,8 @@ export default function GcalCaseStudy() {
         <div className="gc-content">
 
           {/* ── Title + Overview + Meta ── */}
-          <div className="gc-top-group">
-            <Reveal>
-              <h1 className="gc-title">
-                Google Calendar Polling{' '}
-                <span className="gc-title__suffix">| Concept</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <p className="gc-tagline">Turning speculative plans into scheduled events</p>
-            </Reveal>
-            <Reveal delay={0.08}>
+          <div id="gc-intro" className="gc-top-group">
+            <Reveal instant>
               <div className="gc-overview">
                 {!videoReady && (
                   <div className="gc-overview__placeholder">
@@ -231,7 +223,13 @@ export default function GcalCaseStudy() {
                 />
               </div>
             </Reveal>
-            <Reveal delay={0.1}>
+            <Reveal instant>
+              <h1 className="gc-title">
+                Google Calendar Polling{' '}
+                <span className="gc-title__suffix">| Concept</span>
+              </h1>
+            </Reveal>
+            <Reveal instant>
               <div className="gc-meta">
                 <div className="gc-meta__item">
                   <div className="gc-meta__label">
@@ -268,6 +266,8 @@ export default function GcalCaseStudy() {
               </div>
             </Reveal>
           </div>
+
+          <hr style={{ border: 'none', borderTop: '1px solid #DDDDDD', margin: '-56px 0' }} />
 
           {/* ── Problem ── */}
           <section id="gc-problem" className="gc-section">
