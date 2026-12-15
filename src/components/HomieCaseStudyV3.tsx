@@ -105,7 +105,8 @@ function HomieCaseStudyV3() {
             <div className="cs-problem">
               <div className="cs-problem__left">
                 <h2 className="cs-h2">Conflict stems from poor communication &amp; confusion</h2>
-                <p className="cs-body">As college students, we've heard of and even experienced first-hand, countless roommate struggles.<br />Roommate conflict usually stem from poor communication and confusion. Most students manage their roommate situation through scattered text messages and assumptions leading to tension, forgotten responsibilities, wasted food, and even arguments.</p>
+                <p className="cs-body">As college students, we've heard of and even experienced first-hand, countless roommate struggles. Roommate conflict usually stem from poor communication and confusion. Most students manage their roommate situation through scattered text messages and assumptions leading to tension, forgotten responsibilities, wasted food, and even arguments.</p>
+                <p className="cs-body--muted" style={{ marginTop: '24px', marginBottom: '-28px' }}>We surveyed 65+ students</p>
                 <div className="cs-survey-cards">
                   <div className="cs-survey-card cs-survey-card--1">
                     <span className="cs-survey-card__stat">92%</span>
@@ -135,7 +136,7 @@ function HomieCaseStudyV3() {
                 <Reveal key={f.title} delay={i * 0.05}>
                   <div className="cs-feature">
                     <div className="cs-feature__phone">
-                      <video src={f.video} autoPlay muted loop playsInline className="cs-feature__video" />
+                      <video src={f.video} autoPlay muted loop playsInline preload="auto" className="cs-feature__video" />
                     </div>
                     <div className="cs-feature__info">
                       <p className="cs-feature__title">{f.title}</p>
