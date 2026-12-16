@@ -169,6 +169,30 @@
 .custom-cursor--v4-card .custom-cursor__label--case-study,
 .custom-cursor--v4-card .custom-cursor__label--wish { display: none; }
 
+/* ── V4 modal-card hover state ("View") ── */
+.custom-cursor--v4-modal-card {
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  top: -13px;
+  left: -20px;
+  padding: 5px 11px;
+  background: rgba(255, 255, 255, 0.53);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #f8f8f8;
+  mix-blend-mode: normal;
+}
+
+.custom-cursor--v4-modal-card .custom-cursor__label--v4-modal-card {
+  display: block;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 7.5px;
+  font-weight: 600;
+  color: #1e1e1e;
+  letter-spacing: -0.2px;
+}
+
 /* ── Email hover state ── */
 .custom-cursor--email {
   width: auto;
@@ -223,6 +247,30 @@
 .custom-cursor--linkedin .custom-cursor__label--linkedin,
 .custom-cursor--github  .custom-cursor__label--github,
 .custom-cursor--resume  .custom-cursor__label--resume {
+  display: block;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  color: #f8f8f8;
+  letter-spacing: -0.2px;
+}
+
+/* ── App logo hover state (comp analysis table) ── */
+.custom-cursor--app-logo {
+  width: auto;
+  height: auto;
+  border-radius: 999px;
+  top: -12px;
+  left: -20px;
+  padding: 4px 10px;
+  background: rgba(17, 17, 17, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  mix-blend-mode: normal;
+}
+
+.custom-cursor--app-logo .custom-cursor__label--app-logo {
   display: block;
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 9px;
