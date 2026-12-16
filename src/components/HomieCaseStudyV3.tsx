@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useSections } from '../contexts/NavSidebarContext'
 import BackToTop from './BackToTop'
 import Reveal from './Reveal'
@@ -11,10 +12,15 @@ import homieDashboard   from '../assets/Homie-dashboard.mp4'
 import homieShoping     from '../assets/Homie-Shopping.mp4'
 import homiePantry      from '../assets/Homie-Pantry.mp4'
 import homieChores      from '../assets/Homie-Chores.mp4'
+import homieRotation    from '../assets/Homie-chore-rotation.mp4'
 import homieCalendar    from '../assets/Homie-Calendar.mp4'
 import earlyFlows from '../assets/v3/homie/early-flows.png'
 import midFidelityFlows from '../assets/v3/homie/mid-fidelity-flows.png'
 import screenExplorations from '../assets/v3/homie/screen-explorations.png'
+import logoImessage  from '../assets/v3/homie/logo-imessage.png'
+import logoGcal      from '../assets/v3/homie/logo-gcal.png'
+import logoSplitwise from '../assets/v3/homie/logo-splitwise.png'
+import logoOurHome   from '../assets/v3/homie/logo-cohabitable.png'
 import './CaseStudyTokens.css'
 import './HomieCaseStudyV3.css'
 
@@ -24,10 +30,22 @@ const FEATURES = [
   { title: 'Shopping List',  video: homieShoping,    body: 'Shopping items lists who it\'s for, due date, type, who bought it, and optional note. Sorts by urgency. Record pricing and purchase history.' },
   { title: 'Pantry',         video: homiePantry,     body: 'Items have quantity, expiration date, and a tag. Users can add items manually or scan product barcodes. Sorts by expiration.' },
   { title: 'Chores',         video: homieChores,     body: 'Chores have a name, assignees, due date, and frequency. Can be added to Calendar.' },
+  { title: 'Rotations',      video: homieRotation,   body: 'Set a rotation to keep track of recurring chores' },
   { title: 'Calendar',       video: homieCalendar,   body: 'Events have names, date, time, recurrence, and notes. Toggle monthly-weekly view. Owner can edit, everyone only views.' },
 ]
 
 function HomieCaseStudyV3() {
+  const surveyRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = surveyRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { el.classList.add('cs-survey-cards--visible'); obs.disconnect() }
+    }, { threshold: 0.2 })
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+
   useSections([
     { id: 'intro',           label: 'Intro' },
     { id: 'problem',         label: 'Problem' },
@@ -107,7 +125,7 @@ function HomieCaseStudyV3() {
                 <h2 className="cs-h2">Conflict stems from poor communication &amp; confusion</h2>
                 <p className="cs-body">As college students, we've heard of and even experienced first-hand, countless roommate struggles. Roommate conflict usually stem from poor communication and confusion. Most students manage their roommate situation through scattered text messages and assumptions leading to tension, forgotten responsibilities, wasted food, and even arguments.</p>
                 <p className="cs-body--muted" style={{ marginTop: '24px', marginBottom: '-28px' }}>We surveyed 65+ students</p>
-                <div className="cs-survey-cards">
+                <div className="cs-survey-cards" ref={surveyRef}>
                   <div className="cs-survey-card cs-survey-card--1">
                     <span className="cs-survey-card__stat">92%</span>
                     <p className="cs-survey-card__label">Had never used an app to manage their living situation</p>
@@ -215,18 +233,20 @@ function HomieCaseStudyV3() {
             <Reveal delay={0.05}>
               <div className="cs-table">
                 <div className="cs-table__header">
-                  <span className="cs-table__col--tool">TOOL</span>
+                  <span className="cs-table__col--tool"></span>
                   <span className="cs-table__col--works">WHAT WORKS</span>
                   <span className="cs-table__col--missing">WHAT'S MISSING FOR ROOMMATES</span>
                 </div>
                 {[
-                  { tool: 'iMessage', works: 'Everyone already has it, instant', missing: 'Plans and requests get buried, no shared state of the house' },
-                  { tool: 'Google Calendar', works: 'Familiar, reliable scheduling', missing: 'No house-level view, no way to ask "is this okay?"' },
-                  { tool: 'Splitwise', works: 'Strong at splitting bills', missing: 'Bills only, no chores, lists or calendar, free tier now capped' },
-                  { tool: 'OurHome', works: 'Chores, shopping list and calendar in one', missing: 'Point-based rewards can feel childish for adults, dated interface' },
+                  { logo: logoImessage,  alt: 'iMessage',        works: 'Everyone already has it, instant', missing: 'Plans and requests get buried, no shared state of the house' },
+                  { logo: logoGcal,      alt: 'Google Calendar',  works: 'Familiar, reliable scheduling', missing: 'No house-level view, no way to ask "is this okay?"' },
+                  { logo: logoSplitwise, alt: 'Splitwise',        works: 'Strong at splitting bills', missing: 'Bills only, no chores, lists or calendar, free tier now capped' },
+                  { logo: logoOurHome,   alt: 'OurHome',          works: 'Chores, shopping list and calendar in one', missing: 'Point-based rewards can feel childish for adults, dated interface' },
                 ].map((row) => (
-                  <div className="cs-table__row" key={row.tool}>
-                    <span className="cs-table__col--tool">{row.tool}</span>
+                  <div className="cs-table__row" key={row.alt}>
+                    <span className="cs-table__col--tool">
+                      <img src={row.logo} alt={row.alt} className="cs-table__tool-logo" data-cursor="app-logo" data-cursor-label={row.alt} />
+                    </span>
                     <span className="cs-table__col--works">{row.works}</span>
                     <span className="cs-table__col--missing">{row.missing}</span>
                   </div>
@@ -239,23 +259,27 @@ function HomieCaseStudyV3() {
           <section id="direction" className="cs-section">
             <Reveal><p className="cs-eyebrow">PRODUCT DIRECTION</p></Reveal>
             <Reveal delay={0.05}><h2 className="cs-h2">Visibility over conversation.</h2></Reveal>
-            <Reveal delay={0.08}><p className="cs-body--muted cs-body--lg">Homie is a mobile app designed for roommates to organize all household logistics in one place. Through features such as a chore tracker, a shared calendar for the house, and a combined shopping list, Homie creates a space for accountability and clear management.</p></Reveal>
+            <Reveal delay={0.08}>
+              <p className="cs-body--muted cs-body--lg">Our research kept pointing to the same thing: most roommate conflict is less about the specific chore or the event. It's about not knowing. Someone forgot it was their week, or didn't see the text, or found out after the fact.</p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="cs-body--muted cs-body--lg">So instead of another place to talk, Homie is a place to see. Each part of the app answers a question before anyone has to ask it.</p>
+            </Reveal>
 
-            {[
-              { num: '01', title: 'Make responsibilities visible', body: 'A chore system the house writes itself, with rotations everyone can see, so no one has to ask whose turn it is.' },
-              { num: '02', title: 'Make the fridge visible', body: "Track what's expiring and what's up for grabs, and coordinate who's buying what before the store run." },
-              { num: '03', title: 'Make plans visible before they happen', body: 'A shared calendar where hosting plans and quiet hours meet early, with a way to raise a concern.' },
-            ].map((p, i) => (
-              <Reveal key={p.num} delay={i * 0.08}>
-                <div className="cs-principle">
-                  <span className="cs-principle__num">{p.num}</span>
-                  <div>
-                    <p className="cs-principle__title">{p.title}</p>
-                    <p className="cs-body--muted cs-body--lg">{p.body}</p>
+            <Reveal delay={0.12}>
+              <div className="cs-direction-cards">
+                {[
+                  { title: 'Whose turn is it?',          body: 'Chore rotations the whole house can see, no one has to be the one who reminds',               bg: '#b18d7a', rotate: '0.5deg'  },
+                  { title: 'What do we have?',            body: 'A shared pantry and shopping list, food gets used before it expires and nobody buys extra.',    bg: '#d0bcb2', rotate: '-1deg'  },
+                  { title: "What's happening this week?", body: 'One house calendar where hosting plans and quiet hours show up before they become a problem.',   bg: '#d4ae9b', rotate: '1deg'   },
+                ].map(c => (
+                  <div key={c.title} className="cs-direction-card" style={{ background: c.bg, transform: `rotate(${c.rotate})` }}>
+                    <p className="cs-direction-card__title">{c.title}</p>
+                    <p className="cs-direction-card__body">{c.body}</p>
                   </div>
-                </div>
-              </Reveal>
-            ))}
+                ))}
+              </div>
+            </Reveal>
           </section>
 
           {/* ── Process ── */}
@@ -264,20 +288,20 @@ function HomieCaseStudyV3() {
             <Reveal delay={0.05}><h2 className="cs-h2">From priorities to user flows.</h2></Reveal>
             <Reveal delay={0.08}><p className="cs-body--muted cs-body--lg">Brainstormed from the survey and other research, then created a short PRD for each feature. Every requirement got a priority. Prioritizing forced the decisions that shaped the product.</p></Reveal>
 
-            <div className="cs-priority-cards">
-              {[
-                { level: 'P0', desc: 'Must ship for MVP' },
-                { level: 'P1', desc: 'Makes it delightful' },
-                { level: 'P2', desc: 'Nice to have' },
-              ].map((p, i) => (
-                <Reveal key={p.level} delay={i * 0.08}>
-                  <div className="cs-priority-card">
-                    <p className="cs-priority-card__level">{p.level}</p>
-                    <p className="cs-body--muted">{p.desc}</p>
+            <Reveal delay={0.1}>
+              <div className="cs-priority-circles">
+                {[
+                  { level: 'P0', desc: 'Must ship for MVP',    size: 174 },
+                  { level: 'P1', desc: 'Makes it delightful',  size: 157 },
+                  { level: 'P2', desc: 'Nice to have',         size: 141 },
+                ].map(p => (
+                  <div key={p.level} className="cs-priority-circle" style={{ width: p.size, height: p.size }}>
+                    <p className="cs-priority-circle__level" style={{ fontSize: p.size * 0.157 }}>{p.level}</p>
+                    <p className="cs-priority-circle__desc"  style={{ fontSize: p.size * 0.088 }}>{p.desc}</p>
                   </div>
-                </Reveal>
-              ))}
-            </div>
+                ))}
+              </div>
+            </Reveal>
 
             <Reveal><h3 className="cs-h3">Mapping user flows in low / mid fidelity</h3></Reveal>
             <Reveal delay={0.05}>

@@ -16,6 +16,7 @@ function CustomCursor() {
     el.classList.remove('custom-cursor--wish')
     el.classList.remove('custom-cursor--add')
     el.classList.remove('custom-cursor--v4-card')
+    el.classList.remove('custom-cursor--v4-modal-card')
     el.classList.remove('custom-cursor--text')
     el.classList.remove('custom-cursor--email')
     el.classList.remove('custom-cursor--email-copied')
@@ -23,6 +24,7 @@ function CustomCursor() {
     el.classList.remove('custom-cursor--github')
     el.classList.remove('custom-cursor--resume')
     el.classList.remove('custom-cursor--blob-drop')
+    el.classList.remove('custom-cursor--app-logo')
     el.style.removeProperty('background')
     el.style.removeProperty('mix-blend-mode')
   }, [location.pathname])
@@ -56,12 +58,14 @@ function CustomCursor() {
       el.classList.toggle('custom-cursor--case-study', zone === 'case-study')
       el.classList.toggle('custom-cursor--wish',       zone === 'wish')
       el.classList.toggle('custom-cursor--add',        zone === 'add')
-      el.classList.toggle('custom-cursor--v4-card',    zone === 'v4-card')
+      el.classList.toggle('custom-cursor--v4-card',       zone === 'v4-card')
+      el.classList.toggle('custom-cursor--v4-modal-card', zone === 'v4-modal-card')
       el.classList.toggle('custom-cursor--email',      zone === 'email')
       el.classList.toggle('custom-cursor--linkedin',   zone === 'linkedin')
       el.classList.toggle('custom-cursor--github',     zone === 'github')
       el.classList.toggle('custom-cursor--resume',     zone === 'resume')
       el.classList.toggle('custom-cursor--blob-drop',  zone === 'blob-drop')
+      el.classList.toggle('custom-cursor--app-logo',   zone === 'app-logo')
     }
 
     let copyTimer: ReturnType<typeof setTimeout> | null = null
@@ -96,6 +100,11 @@ function CustomCursor() {
       el.classList.toggle('custom-cursor--text', isTextEl(t) && !toZone)
       if (t.closest('a, button, [role="button"]') && !from?.closest('a, button, [role="button"]')) {
         targetScale = 1.55
+      }
+      if (toZone === 'app-logo') {
+        const label = (t.closest('[data-cursor-label]') as HTMLElement | null)?.dataset.cursorLabel ?? ''
+        const span = el.querySelector('.custom-cursor__label--app-logo') as HTMLElement | null
+        if (span) span.textContent = label
       }
       if (toZone === 'swatch') {
         const color = (t.closest('[data-cursor-color]') as HTMLElement | null)?.dataset.cursorColor ?? null
@@ -150,12 +159,14 @@ function CustomCursor() {
       <span className="custom-cursor__label custom-cursor__label--case-study">View case study</span>
       <span className="custom-cursor__label custom-cursor__label--wish">Share a <em>Wish</em></span>
       <span className="custom-cursor__label custom-cursor__label--v4-card">Case Study</span>
+      <span className="custom-cursor__label custom-cursor__label--v4-modal-card">View</span>
       <span className="custom-cursor__label custom-cursor__label--email">Copy email</span>
       <span className="custom-cursor__label custom-cursor__label--email-copied">Copied!</span>
       <span className="custom-cursor__label custom-cursor__label--linkedin">LinkedIn ↗</span>
       <span className="custom-cursor__label custom-cursor__label--github">GitHub ↗</span>
       <span className="custom-cursor__label custom-cursor__label--resume">Resume ↗</span>
       <span className="custom-cursor__label custom-cursor__label--blob-drop">+</span>
+      <span className="custom-cursor__label custom-cursor__label--app-logo"></span>
     </div>
   )
 }

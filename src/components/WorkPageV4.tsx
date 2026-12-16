@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { createStickyType } from '../lib/sticky-type'
 import type { PuddleGlyphData, StickyTypeFly } from '../lib/sticky-type'
@@ -12,8 +12,9 @@ import iconClock    from '../assets/v4/icon-clock.svg'
 
 import videoHomie     from '../assets/homebody-cs/Homie thumbnail.mp4'
 import GCalAnimation  from './GCalAnimation'
-import coverMomento   from '../assets/v4/cover-momento.png'
-import coverFitzi     from '../assets/v4/cover-fitzi.png'
+import coverMomento      from '../assets/v4/cover-momento.png'
+import coverFitzi        from '../assets/v4/cover-fitzi.png'
+import videoInstaWrapped from '../assets/InstaThumbnail.mp4'
 import videHomebody   from '../assets/homebody-cs/resources.mp4'
 
 import Mascot from './Mascot'
@@ -21,12 +22,13 @@ import WorkFooter from './WorkFooter'
 import './WorkPageV4.css'
 
 type ProjectAnimation = React.ComponentType
-const PROJECTS: { title: string; titleSuffix: string; desc: string; cover?: string; video?: string; animation?: ProjectAnimation; href: string }[] = [
-  { title: 'Homie',                   titleSuffix: '',             desc: 'Mobile app digitizing your household, facilitating roommates lives', video: videoHomie,                             href: '/homie'    },
-  { title: 'Google Calendar Polling', titleSuffix: '| concept',   desc: 'Turning speculative plans into scheduled events',                    animation: GCalAnimation,                      href: '/gcal'     },
-  { title: 'Fitzi',                   titleSuffix: '| AI Startup', desc: 'AI-powered digital wardrobe, style a personalized avatar',           cover: coverFitzi,                             href: '/fitzi'    },
-  { title: 'Homebody',                titleSuffix: '',             desc: 'Survive each night, protect your base, explore the map',             video: videHomebody,                           href: '/homebody' },
-  { title: 'Momento',                 titleSuffix: '',             desc: 'Pin memories on a live interactive map of LA',                       cover: coverMomento,                           href: '/momento'  },
+const PROJECTS: { title: string; titleSuffix: string; desc: string; cover?: string; video?: string; animation?: ProjectAnimation; href?: string; modal?: boolean }[] = [
+  { title: 'Homie',                   titleSuffix: '',             desc: 'Mobile app digitizing your household, facilitating roommates lives', video: videoHomie,    href: '/homie'    },
+  { title: 'Google Calendar Polling', titleSuffix: '| concept',   desc: 'Turning speculative plans into scheduled events',                    animation: GCalAnimation, href: '/gcal'  },
+  { title: 'Fitzi',                   titleSuffix: '| AI Startup', desc: 'AI-powered digital wardrobe, style a personalized avatar',           cover: coverFitzi,   href: '/fitzi'    },
+  { title: 'Instagram Wrapped',       titleSuffix: '| Concept',   desc: 'Yearly Instagram wrapped animation',                        video: videoInstaWrapped, modal: true       },
+  { title: 'Momento',                 titleSuffix: '',             desc: 'Pin memories on a live interactive map of LA',                       cover: coverMomento, href: '/momento'  },
+  { title: 'Homebody',                titleSuffix: '',             desc: 'Survive each night, protect your base, explore the map',             video: videHomebody, href: '/homebody' },
 ]
 
 // ── First-visit intro ────────────────────────────────────────
@@ -98,6 +100,14 @@ export default function WorkPageV4() {
   const [intro] = useState(introPending)
   const [revealed, setRevealed] = useState(!introPending)
   const introOffset = intro ? REVEAL_AT : 0
+  const [modalProject, setModalProject] = useState<string | null>(null)
+  const closeModal = useCallback(() => setModalProject(null), [])
+  useEffect(() => {
+    if (!modalProject) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeModal() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [modalProject, closeModal])
 
   // Intro: centre the name over the viewport before first paint, then float
   // it back to its place and reveal everything else (hidden via the html
@@ -329,13 +339,9 @@ export default function WorkPageV4() {
 
         {/* Project grid */}
         <div className="v4-grid">
-          {PROJECTS.map(p => (
-            <Link
-              key={p.title}
-              to={p.href}
-              className="v4-card"
-            >
-              <div className="v4-card__img-wrap" data-cursor="v4-card">
+          {PROJECTS.map(p => {
+            const inner = <>
+              <div className="v4-card__img-wrap" data-cursor={p.modal ? 'v4-modal-card' : 'v4-card'}>
                 {p.animation
                   ? <p.animation />
                   : p.video
@@ -349,7 +355,9 @@ export default function WorkPageV4() {
                       onLoadedMetadata={e => { e.currentTarget.currentTime = 2 }}
                       onTimeUpdate={e => { const v = e.currentTarget; if (v.currentTime >= 10) v.currentTime = 2 }}
                     />
-                  : <img src={p.cover!} alt={p.title} className="v4-card__img" />
+                  : p.cover
+                  ? <img src={p.cover} alt={p.title} className="v4-card__img" />
+                  : <div className="v4-card__placeholder" />
                 }
               </div>
               <p className="v4-card__title">
@@ -357,9 +365,23 @@ export default function WorkPageV4() {
                 {p.titleSuffix && <span className="v4-card__title-suffix"> {p.titleSuffix}</span>}
               </p>
               <p className="v4-card__desc">{p.desc}</p>
-            </Link>
-          ))}
+            </>
+            return p.modal
+              ? <button key={p.title} className="v4-card" onClick={() => setModalProject(p.title)}>{inner}</button>
+              : <Link    key={p.title} className="v4-card" to={p.href!}>{inner}</Link>
+          })}
         </div>
+
+        {/* Modal */}
+        {modalProject && (
+          <div className="v4-modal-backdrop" onClick={closeModal}>
+            <div className="v4-modal" onClick={e => e.stopPropagation()}>
+              <button className="v4-modal__close" onClick={closeModal} aria-label="Close">✕</button>
+              <h2 className="v4-modal__title">{modalProject}</h2>
+              <p className="v4-modal__coming-soon">Coming soon</p>
+            </div>
+          </div>
+        )}
       </main>
       <WorkFooter />
     </div>
