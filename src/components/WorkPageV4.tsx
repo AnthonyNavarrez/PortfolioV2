@@ -9,12 +9,14 @@ import aIconOutlines from '../assets/v4/a-icon-outlines.json'
 
 import iconLocation from '../assets/v4/icon-location.svg'
 import iconClock    from '../assets/v4/icon-clock.svg'
+import iconFigma    from '../assets/v4/icon-figma.svg'
 
 import videoHomie     from '../assets/homebody-cs/Homie thumbnail.mp4'
 import GCalAnimation  from './GCalAnimation'
 import coverMomento      from '../assets/v4/cover-momento.png'
 import coverFitzi        from '../assets/v4/cover-fitzi.png'
 import videoInstaWrapped from '../assets/InstaThumbnail.mp4'
+import videoInstaWrappedFull from '../assets/InstaWrapped.mp4'
 import videHomebody   from '../assets/homebody-cs/resources.mp4'
 
 import Mascot from './Mascot'
@@ -101,7 +103,16 @@ export default function WorkPageV4() {
   const [revealed, setRevealed] = useState(!introPending)
   const introOffset = intro ? REVEAL_AT : 0
   const [modalProject, setModalProject] = useState<string | null>(null)
-  const closeModal = useCallback(() => setModalProject(null), [])
+  const [modalClosing, setModalClosing] = useState(false)
+  // Play the exit animation first; the modal unmounts when the backdrop fade-out ends
+  const closeModal = useCallback(() => setModalClosing(true), [])
+  const openModal = useCallback((title: string) => { setModalClosing(false); setModalProject(title) }, [])
+  const onBackdropAnimationEnd = useCallback((e: React.AnimationEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget && e.animationName === 'v4-backdrop-out') {
+      setModalProject(null)
+      setModalClosing(false)
+    }
+  }, [])
   useEffect(() => {
     if (!modalProject) return
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeModal() }
@@ -367,18 +378,30 @@ export default function WorkPageV4() {
               <p className="v4-card__desc">{p.desc}</p>
             </>
             return p.modal
-              ? <button key={p.title} className="v4-card" onClick={() => setModalProject(p.title)}>{inner}</button>
+              ? <button key={p.title} className="v4-card" onClick={() => openModal(p.title)}>{inner}</button>
               : <Link    key={p.title} className="v4-card" to={p.href!}>{inner}</Link>
           })}
         </div>
 
         {/* Modal */}
         {modalProject && (
-          <div className="v4-modal-backdrop" onClick={closeModal}>
+          <div
+            className={`v4-modal-backdrop${modalClosing ? ' is-closing' : ''}`}
+            onClick={closeModal}
+            onAnimationEnd={onBackdropAnimationEnd}
+          >
             <div className="v4-modal" onClick={e => e.stopPropagation()}>
               <button className="v4-modal__close" onClick={closeModal} aria-label="Close">✕</button>
               <h2 className="v4-modal__title">{modalProject}</h2>
-              <p className="v4-modal__coming-soon">Coming soon</p>
+              {modalProject === 'Instagram Wrapped'
+                ? <>
+                    <video className="v4-modal__video" src={videoInstaWrappedFull} autoPlay loop muted playsInline controls />
+                    <p className="v4-modal__credit">
+                      Made with Figma Motion
+                      <img src={iconFigma} alt="" aria-hidden="true" />
+                    </p>
+                  </>
+                : <p className="v4-modal__coming-soon">Coming soon</p>}
             </div>
           </div>
         )}
