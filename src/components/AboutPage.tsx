@@ -38,7 +38,28 @@ import albumConan from '../assets/about/album-conan.png'
 import albumLaufey from '../assets/about/album-laufey.png'
 import album5 from '../assets/about/album-5.png'
 import album6 from '../assets/about/album-6.png'
+import expProductSpace from '../assets/about/exp-product-space.png'
+import expDevx from '../assets/about/exp-devx.jpg'
+import expAcmDesign from '../assets/about/exp-acm-design.png'
+import expAwsCloudClub from '../assets/about/exp-aws-cloud-club.png'
+import communityProductSpace from '../assets/about/community-product-space.jpg'
+import communityAcmDesign from '../assets/about/community-acm-design.jpg'
+import communityDevx from '../assets/about/community-devx.jpg'
 import './AboutPage.css'
+
+const EXPERIENCE = [
+  { logo: expProductSpace, org: 'Product Space @ UCLA',  role: 'Product Designer',   dates: '2026 · present' },
+  { logo: expDevx,         org: 'DevX @ UCLA',           role: 'Product Designer',   dates: '2026 · present' },
+  { logo: expAcmDesign,    org: 'ACM Design @ UCLA',     role: 'Marketing Director', dates: '2025 · present' },
+  { logo: expAwsCloudClub, org: 'AWS Cloud Club @ UCLA', role: 'Marketing Director', dates: '2026' },
+]
+
+// crop: where the full photo sits inside the square window (from Figma)
+const COMMUNITIES: { src: string; name: string; tilt: string; crop: React.CSSProperties }[] = [
+  { src: communityProductSpace, name: 'Product Space', tilt: '1deg',  crop: { width: '208.56%', height: '139.06%', left: '-56.47%', top: '-26.84%' } },
+  { src: communityAcmDesign,    name: 'ACM Design',    tilt: '-1deg', crop: { width: '145.73%', height: '100%',    left: '-14.41%', top: '0' } },
+  { src: communityDevx,         name: 'DevX',          tilt: '2deg',  crop: { width: '149.88%', height: '100%',    left: '-24.77%', top: '0' } },
+]
 
 const DANCE_PHOTOS: { src: string; caption: string; ghost?: boolean }[] = [
   { src: danceResurrection, caption: 'Resurection comp 1st place' },
@@ -231,6 +252,38 @@ function AboutPage() {
             </div>
           </div>
         </div>
+
+        {/* ── Experience ── */}
+        <section className="about-experience">
+          <h2 className="about-experience__title">Experience</h2>
+          <ul className="about-experience__list">
+            {EXPERIENCE.map(x => (
+              <li key={x.org} className="about-experience__item">
+                <img src={x.logo} alt="" className="about-experience__logo" />
+                <div className="about-experience__text">
+                  <p className="about-experience__org">{x.org}</p>
+                  <p className="about-experience__role">{x.role}</p>
+                </div>
+                <p className="about-experience__dates">{x.dates}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ── Communities ── */}
+        <section className="about-communities">
+          <h2 className="about-experience__title">My communities</h2>
+          <div className="about-communities__row">
+            {COMMUNITIES.map(c => (
+              <div key={c.name} className="about-community" style={{ transform: `rotate(${c.tilt})` }}>
+                <div className="about-community__photo">
+                  <img src={c.src} alt={`${c.name} group photo`} style={c.crop} loading="lazy" decoding="async" />
+                </div>
+                <p className="about-community__name">{c.name}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* ── Free time ── */}
         <section className="about-freetime">

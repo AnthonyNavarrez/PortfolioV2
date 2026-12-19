@@ -23,6 +23,20 @@
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+/* Message blocks (created in lib/message-blocks.ts). Raised while outlined so
+   neighbouring blocks don't cover the outline. */
+@media (hover: hover) {
+  .msg-block:hover {
+    outline: 2px solid #9b9b9b;
+    z-index: 30;
+  }
+}
+
+.msg-block[data-held] {
+  outline: 2px solid #2563eb;
+  z-index: 40;
+}
+
 /* Empty state */
 .msg-empty {
   position: absolute;

@@ -15,11 +15,12 @@ import videoHomie     from '../assets/homebody-cs/Homie thumbnail.mp4'
 import GCalAnimation  from './GCalAnimation'
 import coverMomento      from '../assets/v4/cover-momento.png'
 import coverFitzi        from '../assets/v4/cover-fitzi.png'
+import coverBChat        from '../assets/v4/cover-bchat.png'
 import videoInstaWrapped from '../assets/InstaThumbnail.mp4'
 import videoInstaWrappedFull from '../assets/InstaWrapped.mp4'
 import videHomebody   from '../assets/homebody-cs/resources.mp4'
 
-import Mascot from './Mascot'
+import BlockFollower from './BlockFollower'
 import WorkFooter from './WorkFooter'
 import './WorkPageV4.css'
 
@@ -31,6 +32,7 @@ const PROJECTS: { title: string; titleSuffix: string; desc: string; cover?: stri
   { title: 'Instagram Wrapped',       titleSuffix: '| Concept',   desc: 'Yearly Instagram wrapped animation',                        video: videoInstaWrapped, modal: true       },
   { title: 'Momento',                 titleSuffix: '',             desc: 'Pin memories on a live interactive map of LA',                       cover: coverMomento, href: '/momento'  },
   { title: 'Homebody',                titleSuffix: '',             desc: 'Survive each night, protect your base, explore the map',             video: videHomebody, href: '/homebody' },
+  { title: 'BChat',                   titleSuffix: '',             desc: 'Coming soon',                                                        cover: coverBChat                      },
 ]
 
 // ── First-visit intro ────────────────────────────────────────
@@ -289,7 +291,9 @@ export default function WorkPageV4() {
           <div className="v4-intro-bg__circle" />
         </div>
       )}
-      <Mascot />
+      <div className="v4-blocks">
+        <BlockFollower background="transparent" barHeight={0} size={0.42} restX={0.72} pull={0.3} speed={0.07} reach={240} followRange={380} />
+      </div>
       {/* Main */}
       <main
         className="v4-main"
@@ -352,7 +356,7 @@ export default function WorkPageV4() {
         <div className="v4-grid">
           {PROJECTS.map(p => {
             const inner = <>
-              <div className="v4-card__img-wrap" data-cursor={p.modal ? 'v4-modal-card' : 'v4-card'}>
+              <div className="v4-card__img-wrap" data-cursor={p.modal ? 'v4-modal-card' : p.href ? 'v4-card' : 'v4-locked-card'}>
                 {p.animation
                   ? <p.animation />
                   : p.video
@@ -377,9 +381,10 @@ export default function WorkPageV4() {
               </p>
               <p className="v4-card__desc">{p.desc}</p>
             </>
-            return p.modal
-              ? <button key={p.title} className="v4-card" onClick={() => openModal(p.title)}>{inner}</button>
-              : <Link    key={p.title} className="v4-card" to={p.href!}>{inner}</Link>
+            if (p.modal) return <button key={p.title} className="v4-card" onClick={() => openModal(p.title)}>{inner}</button>
+            if (p.href)  return <Link    key={p.title} className="v4-card" to={p.href}>{inner}</Link>
+            // No case study or modal yet (e.g. coming soon): static, non-clickable card
+            return <div key={p.title} className="v4-card v4-card--static">{inner}</div>
           })}
         </div>
 

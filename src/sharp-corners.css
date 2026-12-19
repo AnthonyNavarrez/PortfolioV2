@@ -1,0 +1,41 @@
+/* EXPERIMENT: square corners on project thumbnails and pictures.
+   To undo: delete this file and its import in main.tsx. Original radii are
+   untouched in each component's CSS. UI (buttons, pills, text cards, modal
+   shell) and device-screen masks are intentionally left rounded. */
+
+/* Project thumbnails (second selector: animated covers with inline radius) */
+.v4-card__img-wrap,
+.v4-card__img-wrap > div,
+.v4-modal__video,
+.project-item__card,
+.project-card,
+.project-card-placeholder,
+
+/* About + designs photos */
+.about-polaroid__frame,
+.about-polaroid__img,
+.about-polaroid__img-clip,
+.about-strip-item__img,
+.about-albums__cover,
+.draggable-card__body,
+.draggable-card__body.photo-cards__card,
+.photo-cards__inset,
+.designs__lightbox-img,
+
+/* Case study pictures and videos */
+.fc-hero,
+.fc-image-card,
+.fc-image-card__img,
+.fc-ref-card,
+.fc-ref-grid,
+.fc-marketing-item__img,
+.gc-overview,
+.gc-step-media-wrap,
+.gc-step-row__media,
+.hb-hero,
+.hb-video-item .hb-video,
+.cs-hero-image,
+.cs-gallery-card,
+.mc-hero {
+  border-radius: 0 !important;
+}
