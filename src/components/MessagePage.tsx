@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { createMessageBlobs, type MessageBlobsHandle } from '../lib/message-blobs'
+// Previous floating version: createMessageBlobs in '../lib/message-blobs'
+import { createMessageBlocks, type MessageBlocksHandle } from '../lib/message-blocks'
 import { supabase, type BlobRow } from '../lib/supabase'
 import { useNavHeader, useNavSubHeader } from '../contexts/NavSidebarContext'
 import './MessagePage.css'
 
-const MAX_BLOBS = 30
+// A phone screen can't hold as tall a pile
+const MAX_BLOCKS = window.matchMedia('(max-width: 768px)').matches ? 10 : 30
 const SESSION_KEY = 'blob-session-id'
 
 function getSessionId() {
@@ -15,19 +17,19 @@ function getSessionId() {
 
 export default function MessagePage() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const handleRef    = useRef<MessageBlobsHandle | null>(null)
+  const handleRef    = useRef<MessageBlocksHandle | null>(null)
   const sessionId    = useRef(getSessionId())
   const [count, setCount] = useState(0)
   const [loading, setLoading] = useState(true)
 
   const navCount = useMemo(() => (
     <span className="msg-nav-count">
-      {count === 0 ? 'No messages yet' : `${count} message${count !== 1 ? 's' : ''} afloat`}
+      {count === 0 ? 'No messages yet' : `${count} message${count !== 1 ? 's' : ''} in the pile`}
     </span>
   ), [count])
 
   const navHint = useMemo(() => (
-    <span className="msg-nav-hint">Click to add a blob</span>
+    <span className="msg-nav-hint">Click to add, drag to throw</span>
   ), [])
 
   useNavHeader(navCount)
@@ -38,11 +40,10 @@ export default function MessagePage() {
     if (!el) return
     let alive = true
 
-    const handle = createMessageBlobs(el, {
-      drift: 0.5,
-      wobble: 0.5,
+    const handle = createMessageBlocks(el, {
+      maxBlocks: MAX_BLOCKS,
       onDrop: async ({ id: internalId, text, name, x, y, color }) => {
-        setCount(c => Math.min(c + 1, MAX_BLOBS))
+        setCount(c => Math.min(c + 1, MAX_BLOCKS))
         const { data, error } = await supabase
           .from('blobs')
           .insert({
@@ -73,7 +74,7 @@ export default function MessagePage() {
       .from('blobs')
       .select('*')
       .order('created_at', { ascending: false })
-      .limit(MAX_BLOBS)
+      .limit(MAX_BLOCKS)
       .then(({ data, error }) => {
         if (!alive) return
         setLoading(false)
@@ -82,7 +83,7 @@ export default function MessagePage() {
         ;[...data].reverse().forEach((row: BlobRow) => {
           const own = row.session_id === sessionId.current
           handle.add(row.text, row.x_pct * el.clientWidth, row.y_pct * el.clientHeight, row.color, row.name ?? undefined, true, own, row.id)
-          setCount(c => Math.min(c + 1, MAX_BLOBS))
+          setCount(c => Math.min(c + 1, MAX_BLOCKS))
         })
       })
 
@@ -94,7 +95,7 @@ export default function MessagePage() {
         const row = payload.new as BlobRow
         if (row.session_id === sessionId.current) return  // skip our own
         handle.add(row.text, row.x_pct * el.clientWidth, row.y_pct * el.clientHeight, row.color, row.name ?? undefined, true)
-        setCount(c => Math.min(c + 1, MAX_BLOBS))
+        setCount(c => Math.min(c + 1, MAX_BLOCKS))
       })
       .subscribe()
 
@@ -110,9 +111,9 @@ export default function MessagePage() {
     <div ref={containerRef} className="msg-page" data-cursor="blob-drop">
       <div className="msg-mobile-header">
         <span className="msg-nav-count">
-          {count === 0 ? 'No messages yet' : `${count} message${count !== 1 ? 's' : ''} afloat`}
+          {count === 0 ? 'No messages yet' : `${count} message${count !== 1 ? 's' : ''} in the pile`}
         </span>
-        <span className="msg-nav-hint">Tap to add a blob</span>
+        <span className="msg-nav-hint">Tap to add, drag to throw</span>
       </div>
       {loading && (
         <div className="msg-empty" aria-hidden="true">
@@ -122,7 +123,7 @@ export default function MessagePage() {
       {!loading && count === 0 && (
         <div className="msg-empty" aria-hidden="true">
           <p className="msg-empty__title">Click anywhere to drop a message</p>
-          <p className="msg-empty__sub">Type it, press Enter, and it floats off in a blob of ink.</p>
+          <p className="msg-empty__sub">Type it, press Enter, and it drops onto the pile.</p>
         </div>
       )}
     </div>

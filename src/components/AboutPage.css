@@ -230,6 +230,155 @@
   color: #62626e;
 }
 
+/* ── Experience ── */
+.about-experience {
+  /* Smaller than the other sections' 72px: the polaroid box above already
+     leaves empty space at its bottom. */
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.about-experience__title {
+  margin: 0;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: normal;
+  color: #1e1e1e;
+}
+
+.about-experience__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.about-experience__item {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.about-experience__logo {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  border: 1.5px solid #acacac;
+  object-fit: cover;
+  display: block;
+}
+
+.about-experience__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.about-experience__org,
+.about-experience__role,
+.about-experience__dates {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: normal;
+  color: #62626e;
+}
+
+.about-experience__org {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.about-experience__dates {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ── Communities (heading shares .about-experience__title) ── */
+.about-communities {
+  margin-top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about-communities__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.about-community-slot {
+  position: relative;
+}
+
+.about-community {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  box-sizing: border-box;
+  padding: 19.5px 15px 6.5px;
+  box-shadow: 5.28px 5.28px 14.256px rgba(0, 0, 0, 0.09);
+}
+
+.about-community__photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.about-community__photo img {
+  position: absolute;
+  max-width: none;
+  display: block;
+}
+
+.about-community__name {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 19.8px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: normal;
+  color: #bfbfbf;
+}
+
+/* Tucked behind the card's bottom edge at rest; slides down on hover.
+   Opacity flips instantly: on at hover start, off once it's back behind. */
+.about-community__note {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding-top: 6px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.7px;
+  line-height: normal;
+  color: #acacac;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-100%);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0s linear 0.5s;
+}
+
+.about-community-slot:hover .about-community__note {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
 /* ── Free time ── */
 .about-freetime {
   margin-top: 72px;
@@ -493,7 +642,25 @@
     height: 300px;
     margin-bottom: 32px;
   }
-  .about-freetime {
+  .about-experience {
     margin-top: 0;
+  }
+  .about-experience__item {
+    gap: 14px;
+  }
+  .about-experience__org {
+    font-size: 15px;
+  }
+  .about-experience__role,
+  .about-experience__dates {
+    font-size: 13px;
+  }
+  .about-communities__row {
+    grid-template-columns: minmax(0, 265px);
+    justify-content: center;
+    gap: 24px;
+  }
+  .about-freetime {
+    margin-top: 56px;
   }
 }

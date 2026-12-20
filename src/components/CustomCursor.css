@@ -193,6 +193,28 @@
   letter-spacing: -0.2px;
 }
 
+/* ── V4 coming-soon card hover state (lock icon, same glass as "Case Study") ── */
+.custom-cursor--v4-locked-card {
+  width: auto;
+  height: auto;
+  border-radius: 15px;
+  /* 30px circle: 12×14 icon + padding + border */
+  top: -15px;
+  left: -15px;
+  padding: 7px 8px;
+  background: rgba(255, 255, 255, 0.53);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #f8f8f8;
+  mix-blend-mode: normal;
+}
+
+.custom-cursor--v4-locked-card .custom-cursor__label--v4-locked-card {
+  display: block;
+  width: 12px;
+  height: 14px;
+}
+
 /* ── Email hover state ── */
 .custom-cursor--email {
   width: auto;

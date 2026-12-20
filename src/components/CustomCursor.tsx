@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import StarsBg from './StarsBg'
+import iconLock from '../assets/v4/icon-lock.svg'
 import './CustomCursor.css'
 
 const isTouch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
@@ -17,6 +18,7 @@ function CustomCursor() {
     el.classList.remove('custom-cursor--add')
     el.classList.remove('custom-cursor--v4-card')
     el.classList.remove('custom-cursor--v4-modal-card')
+    el.classList.remove('custom-cursor--v4-locked-card')
     el.classList.remove('custom-cursor--text')
     el.classList.remove('custom-cursor--email')
     el.classList.remove('custom-cursor--email-copied')
@@ -60,6 +62,7 @@ function CustomCursor() {
       el.classList.toggle('custom-cursor--add',        zone === 'add')
       el.classList.toggle('custom-cursor--v4-card',       zone === 'v4-card')
       el.classList.toggle('custom-cursor--v4-modal-card', zone === 'v4-modal-card')
+      el.classList.toggle('custom-cursor--v4-locked-card', zone === 'v4-locked-card')
       el.classList.toggle('custom-cursor--email',      zone === 'email')
       el.classList.toggle('custom-cursor--linkedin',   zone === 'linkedin')
       el.classList.toggle('custom-cursor--github',     zone === 'github')
@@ -160,6 +163,7 @@ function CustomCursor() {
       <span className="custom-cursor__label custom-cursor__label--wish">Share a <em>Wish</em></span>
       <span className="custom-cursor__label custom-cursor__label--v4-card">Case Study</span>
       <span className="custom-cursor__label custom-cursor__label--v4-modal-card">View</span>
+      <img src={iconLock} alt="" className="custom-cursor__label custom-cursor__label--v4-locked-card" />
       <span className="custom-cursor__label custom-cursor__label--email">Copy email</span>
       <span className="custom-cursor__label custom-cursor__label--email-copied">Copied!</span>
       <span className="custom-cursor__label custom-cursor__label--linkedin">LinkedIn ↗</span>

@@ -51,6 +51,30 @@
   }
 }
 
+/* ── Hanging blocks (BlockFollower) ───────────────────────── */
+/* Full-bleed behind the first screen; scrolls away with the page. */
+.v4-blocks {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Raised individually, not via .v4-main: a z-index there would trap the
+   project modal underneath the fixed nav. */
+.v4-header,
+.v4-grid {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .v4-blocks { display: none; }  /* the mobile nav bar takes this spot */
+}
+
 /* ── Header ───────────────────────────────────────────────── */
 .v4-header {
   display: flex;
@@ -99,7 +123,7 @@
 
 .v4-meta {
   display: flex;
-  gap: 82px;
+  gap: 24px;
   align-items: center;
   margin-top: -15px; /* sits closer under the tagline (header gap is 14px) */
 }
@@ -166,6 +190,11 @@
 
 .v4-card:hover .v4-card__img-wrap {
   transform: scale(1.03);
+}
+
+/* Coming-soon cards aren't clickable: no hover zoom */
+.v4-card--static:hover .v4-card__img-wrap {
+  transform: none;
 }
 
 .v4-card__img {
@@ -567,7 +596,7 @@ html.work-intro .nav-sb__mobile-footer,
 html.work-intro .nav-sb__mobile-topbar,
 html.work-intro .bottom-blur::before,
 html.work-intro .bottom-blur::after,
-html.work-intro .mascot,
+html.work-intro .v4-blocks,
 html.work-intro .v4-footer {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -579,7 +608,7 @@ html.work-intro-reveal .nav-sb__mobile-footer,
 html.work-intro-reveal .nav-sb__mobile-topbar,
 html.work-intro-reveal .bottom-blur::before,
 html.work-intro-reveal .bottom-blur::after,
-html.work-intro-reveal .mascot,
+html.work-intro-reveal .v4-blocks,
 html.work-intro-reveal .v4-footer {
   animation: work-intro-fade 0.8s ease both;
 }
