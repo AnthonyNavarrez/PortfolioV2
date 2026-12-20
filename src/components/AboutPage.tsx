@@ -55,10 +55,10 @@ const EXPERIENCE = [
 ]
 
 // crop: where the full photo sits inside the square window (from Figma)
-const COMMUNITIES: { src: string; name: string; tilt: string; crop: React.CSSProperties }[] = [
-  { src: communityProductSpace, name: 'Product Space', tilt: '1deg',  crop: { width: '208.56%', height: '139.06%', left: '-56.47%', top: '-26.84%' } },
-  { src: communityAcmDesign,    name: 'ACM Design',    tilt: '-1deg', crop: { width: '145.73%', height: '100%',    left: '-14.41%', top: '0' } },
-  { src: communityDevx,         name: 'DevX',          tilt: '2deg',  crop: { width: '149.88%', height: '100%',    left: '-24.77%', top: '0' } },
+const COMMUNITIES: { src: string; name: string; tilt: string; crop: React.CSSProperties; note?: string }[] = [
+  { src: communityProductSpace, name: 'Product Space', tilt: '1deg',  crop: { width: '208.56%', height: '139.06%', left: '-56.47%', top: '-26.84%' }, note: 'Product Design cohort (best cohort)' },
+  { src: communityAcmDesign,    name: 'ACM Design',    tilt: '-1deg', crop: { width: '145.73%', height: '100%',    left: '-14.41%', top: '0' }, note: 'Best ACM branch' },
+  { src: communityDevx,         name: 'DevX',          tilt: '2deg',  crop: { width: '149.88%', height: '100%',    left: '-24.77%', top: '0' }, note: 'DevX big-little reveal' },
 ]
 
 const DANCE_PHOTOS: { src: string; caption: string; ghost?: boolean }[] = [
@@ -275,11 +275,14 @@ function AboutPage() {
           <h2 className="about-experience__title">My communities</h2>
           <div className="about-communities__row">
             {COMMUNITIES.map(c => (
-              <div key={c.name} className="about-community" style={{ transform: `rotate(${c.tilt})` }}>
-                <div className="about-community__photo">
-                  <img src={c.src} alt={`${c.name} group photo`} style={c.crop} loading="lazy" decoding="async" />
+              <div key={c.name} className="about-community-slot" style={{ transform: `rotate(${c.tilt})` }}>
+                <div className="about-community">
+                  <div className="about-community__photo">
+                    <img src={c.src} alt={`${c.name} group photo`} style={c.crop} loading="lazy" decoding="async" />
+                  </div>
+                  <p className="about-community__name">{c.name}</p>
                 </div>
-                <p className="about-community__name">{c.name}</p>
+                {c.note && <p className="about-community__note">{c.note}</p>}
               </div>
             ))}
           </div>

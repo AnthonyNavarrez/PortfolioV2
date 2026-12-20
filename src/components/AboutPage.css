@@ -302,7 +302,7 @@
 
 /* ── Communities (heading shares .about-experience__title) ── */
 .about-communities {
-  margin-top: 56px;
+  margin-top: 88px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -314,7 +314,13 @@
   gap: 20px;
 }
 
+.about-community-slot {
+  position: relative;
+}
+
 .about-community {
+  position: relative;
+  z-index: 1;
   background: #fff;
   box-sizing: border-box;
   padding: 19.5px 15px 6.5px;
@@ -341,6 +347,36 @@
   letter-spacing: -0.05em;
   line-height: normal;
   color: #bfbfbf;
+}
+
+/* Tucked behind the card's bottom edge at rest; slides down on hover.
+   Opacity flips instantly: on at hover start, off once it's back behind. */
+.about-community__note {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding-top: 6px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.7px;
+  line-height: normal;
+  color: #acacac;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-100%);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0s linear 0.5s;
+}
+
+.about-community-slot:hover .about-community__note {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
 }
 
 /* ── Free time ── */
