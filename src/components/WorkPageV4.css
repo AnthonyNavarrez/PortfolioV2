@@ -26,12 +26,12 @@
   --v4-content: 1000px;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  padding: 180px max(40px, (100vw - var(--v4-content)) / 2) 100px max(200px, (100vw - var(--v4-content)) / 2);
+  padding: 72px max(40px, (100vw - var(--v4-content)) / 2) 100px max(200px, (100vw - var(--v4-content)) / 2);
   box-sizing: border-box;
 }
 
 @media (max-width: 768px) {
-  .v4-main { padding-left: 40px; padding-right: 40px; }  /* nav hidden */
+  .v4-main { padding-top: 96px; padding-left: 40px; padding-right: 40px; }  /* nav hidden; clear the 52px mobile top bar */
 }
 
 /* Large monitors: scale the whole main column (header + project grid) up
@@ -51,28 +51,12 @@
   }
 }
 
-/* ── Hanging blocks (BlockFollower) ───────────────────────── */
-/* Full-bleed behind the first screen; scrolls away with the page. */
-.v4-blocks {
-  position: absolute;
-  top: 0;
-  left: calc(50% - 50vw);
-  width: 100vw;
-  height: 100vh;
-  z-index: 0;
-  pointer-events: none;
-}
-
 /* Raised individually, not via .v4-main: a z-index there would trap the
    project modal underneath the fixed nav. */
 .v4-header,
 .v4-grid {
   position: relative;
   z-index: 1;
-}
-
-@media (max-width: 768px) {
-  .v4-blocks { display: none; }  /* the mobile nav bar takes this spot */
 }
 
 /* ── Header ───────────────────────────────────────────────── */
@@ -596,7 +580,6 @@ html.work-intro .nav-sb__mobile-footer,
 html.work-intro .nav-sb__mobile-topbar,
 html.work-intro .bottom-blur::before,
 html.work-intro .bottom-blur::after,
-html.work-intro .v4-blocks,
 html.work-intro .v4-footer {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -608,7 +591,6 @@ html.work-intro-reveal .nav-sb__mobile-footer,
 html.work-intro-reveal .nav-sb__mobile-topbar,
 html.work-intro-reveal .bottom-blur::before,
 html.work-intro-reveal .bottom-blur::after,
-html.work-intro-reveal .v4-blocks,
 html.work-intro-reveal .v4-footer {
   animation: work-intro-fade 0.8s ease both;
 }

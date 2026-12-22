@@ -18,7 +18,7 @@
 .designs-page__main {
   max-width: 1126px;
   margin: 0 auto;
-  padding: 120px 150px 100px 150px;
+  padding: 88px 150px 100px 150px;
   box-sizing: border-box;
 }
 
@@ -78,6 +78,31 @@
 
 .designs__item:hover .designs__img {
   transform: scale(1.03);
+}
+
+/* Large variant (Personal): 2 per row, full image shown, equal widths,
+   height follows each image's own aspect ratio. */
+.designs__grid--large {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.designs__col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.designs__grid--large .designs__item {
+  aspect-ratio: auto;
+}
+
+.designs__grid--large .designs__img {
+  height: auto;
+  object-fit: contain;
 }
 
 /* ── Back to top ── */
