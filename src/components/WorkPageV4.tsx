@@ -20,7 +20,6 @@ import videoInstaWrapped from '../assets/InstaThumbnail.mp4'
 import videoInstaWrappedFull from '../assets/InstaWrapped.mp4'
 import videHomebody   from '../assets/homebody-cs/resources.mp4'
 
-import BlockFollower from './BlockFollower'
 import WorkFooter from './WorkFooter'
 import './WorkPageV4.css'
 
@@ -291,9 +290,6 @@ export default function WorkPageV4() {
           <div className="v4-intro-bg__circle" />
         </div>
       )}
-      <div className="v4-blocks">
-        <BlockFollower background="transparent" barHeight={0} size={0.42} restX={0.72} pull={0.3} speed={0.07} reach={240} followRange={380} />
-      </div>
       {/* Main */}
       <main
         className="v4-main"

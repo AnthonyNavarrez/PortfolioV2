@@ -26,13 +26,21 @@ import fitziMarketing3 from '../assets/fitzi/marketing-3.webp'
 import fitziMarketing4 from '../assets/fitzi/marketing-4.webp'
 
 // Personal
-import design1 from '../assets/design1.png'
 import design3 from '../assets/design3.png'
-import design4 from '../assets/design4.png'
+import orchidsGraphic from '../assets/Orchids graphic.webp'
+import butterflyGraphic from '../assets/Butterfly graphic.webp'
+import alysaQuote from '../assets/Alysa Quote.webp'
+import tateMcRae from '../assets/Tate McRae.webp'
+import elNido from '../assets/El Nido.webp'
 
 import './DesignsPage.css'
 
-const sections = [
+const sections: { label: string; images: string[]; large?: boolean }[] = [
+  {
+    label: 'Personal',
+    large: true,
+    images: [elNido, orchidsGraphic, tateMcRae, butterflyGraphic, alysaQuote, design3],
+  },
   {
     label: 'ACM Design Marketing',
     images: [
@@ -48,10 +56,6 @@ const sections = [
   {
     label: 'AWS @ UCLA Marketing',
     images: [designWinterRecap, designIgFireside],
-  },
-  {
-    label: 'Personal',
-    images: [design1, design3, design4],
   },
 ]
 
@@ -83,13 +87,29 @@ function DesignsPage() {
         {sections.map(section => (
           <div key={section.label} className="designs__section">
             <p className="designs__section-label">{section.label}</p>
-            <div className="designs__grid">
-              {section.images.map((src, i) => (
-                <div key={i} className="designs__item" style={{ animationDelay: `${0.06 + i * 0.04}s` }} onClick={() => setLightbox(src)}>
-                  <img src={src} alt="" className="designs__img" />
-                </div>
-              ))}
-            </div>
+            {section.large ? (
+              // Two independent columns (left gets even indices, right odd) so each
+              // column stacks with an equal gap regardless of image heights.
+              <div className="designs__grid--large">
+                {[0, 1].map(col => (
+                  <div key={col} className="designs__col">
+                    {section.images.map((src, i) => i % 2 !== col ? null : (
+                      <div key={i} className="designs__item" style={{ animationDelay: `${0.06 + i * 0.04}s` }} onClick={() => setLightbox(src)}>
+                        <img src={src} alt="" className="designs__img" />
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="designs__grid">
+                {section.images.map((src, i) => (
+                  <div key={i} className="designs__item" style={{ animationDelay: `${0.06 + i * 0.04}s` }} onClick={() => setLightbox(src)}>
+                    <img src={src} alt="" className="designs__img" />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         ))}
 
