@@ -32,6 +32,7 @@ import butterflyGraphic from '../assets/Butterfly graphic.webp'
 import alysaQuote from '../assets/Alysa Quote.webp'
 import tateMcRae from '../assets/Tate McRae.webp'
 import elNido from '../assets/El Nido.webp'
+import stoicism from '../assets/stoicism.webp'
 
 import './DesignsPage.css'
 
@@ -39,7 +40,7 @@ const sections: { label: string; images: string[]; large?: boolean }[] = [
   {
     label: 'Personal',
     large: true,
-    images: [elNido, orchidsGraphic, tateMcRae, butterflyGraphic, alysaQuote, design3],
+    images: [elNido, orchidsGraphic, tateMcRae, butterflyGraphic, alysaQuote, design3, stoicism],
   },
   {
     label: 'ACM Design Marketing',
