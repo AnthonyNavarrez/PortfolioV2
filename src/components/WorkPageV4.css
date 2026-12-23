@@ -329,6 +329,35 @@
   height: auto;
 }
 
+/* Same width as the base modal, but only as tall as the video needs */
+.v4-modal--fit {
+  min-height: 0;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.v4-modal--fit .v4-modal__title {
+  line-height: 36px;
+}
+
+.v4-modal--fit .v4-modal__video {
+  /* Explicit height + ratio so the panel doesn't resize when the video loads.
+     Panel padding, title and gap take ~110px. */
+  height: min(60vh, calc(90vh - 150px));
+  max-height: none;
+  aspect-ratio: 9 / 16;
+  margin-top: 16px;
+}
+
+/* Too narrow for the credit to sit beside the video: put it underneath */
+@media (max-width: 800px) {
+  .v4-modal--fit .v4-modal__credit {
+    position: static;
+    justify-content: center;
+    margin-top: 12px;
+  }
+}
+
 .v4-modal__coming-soon {
   position: absolute;
   inset: 0;

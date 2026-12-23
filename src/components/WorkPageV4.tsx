@@ -11,8 +11,8 @@ import iconLocation from '../assets/v4/icon-location.svg'
 import iconClock    from '../assets/v4/icon-clock.svg'
 import iconFigma    from '../assets/v4/icon-figma.svg'
 
-import videoHomie     from '../assets/homebody-cs/Homie thumbnail.mp4'
-import GCalAnimation  from './GCalAnimation'
+import videoHomie     from '../assets/v4/homie-thumbnail.mp4'
+import videoGcal      from '../assets/v4/gcal-thumbnail.mp4'
 import coverMomento      from '../assets/v4/cover-momento.png'
 import coverFitzi        from '../assets/v4/cover-fitzi.png'
 import coverBChat        from '../assets/v4/cover-bchat.png'
@@ -24,9 +24,9 @@ import WorkFooter from './WorkFooter'
 import './WorkPageV4.css'
 
 type ProjectAnimation = React.ComponentType
-const PROJECTS: { title: string; titleSuffix: string; desc: string; cover?: string; video?: string; animation?: ProjectAnimation; href?: string; modal?: boolean }[] = [
-  { title: 'Homie',                   titleSuffix: '',             desc: 'Mobile app digitizing your household, facilitating roommates lives', video: videoHomie,    href: '/homie'    },
-  { title: 'Google Calendar Polling', titleSuffix: '| concept',   desc: 'Turning speculative plans into scheduled events',                    animation: GCalAnimation, href: '/gcal'  },
+const PROJECTS: { title: string; titleSuffix: string; desc: string; cover?: string; video?: string; fullVideo?: boolean; animation?: ProjectAnimation; href?: string; modal?: boolean }[] = [
+  { title: 'Homie',                   titleSuffix: '',             desc: 'Mobile app digitizing your household, facilitating roommates lives', video: videoHomie, fullVideo: true, href: '/homie'    },
+  { title: 'Google Calendar Polling', titleSuffix: '| concept',   desc: 'Turning speculative plans into scheduled events',                    video: videoGcal, fullVideo: true, href: '/gcal'  },
   { title: 'Fitzi',                   titleSuffix: '| AI Startup', desc: 'AI-powered digital wardrobe, style a personalized avatar',           cover: coverFitzi,   href: '/fitzi'    },
   { title: 'Instagram Wrapped',       titleSuffix: '| Concept',   desc: 'Yearly Instagram wrapped animation',                        video: videoInstaWrapped, modal: true       },
   { title: 'Momento',                 titleSuffix: '',             desc: 'Pin memories on a live interactive map of LA',                       cover: coverMomento, href: '/momento'  },
@@ -363,8 +363,8 @@ export default function WorkPageV4() {
                       muted
                       loop
                       playsInline
-                      onLoadedMetadata={e => { e.currentTarget.currentTime = 2 }}
-                      onTimeUpdate={e => { const v = e.currentTarget; if (v.currentTime >= 10) v.currentTime = 2 }}
+                      onLoadedMetadata={p.fullVideo ? undefined : e => { e.currentTarget.currentTime = 2 }}
+                      onTimeUpdate={p.fullVideo ? undefined : e => { const v = e.currentTarget; if (v.currentTime >= 10) v.currentTime = 2 }}
                     />
                   : p.cover
                   ? <img src={p.cover} alt={p.title} className="v4-card__img" />
@@ -391,7 +391,7 @@ export default function WorkPageV4() {
             onClick={closeModal}
             onAnimationEnd={onBackdropAnimationEnd}
           >
-            <div className="v4-modal" onClick={e => e.stopPropagation()}>
+            <div className={`v4-modal${modalProject === 'Instagram Wrapped' ? ' v4-modal--fit' : ''}`} onClick={e => e.stopPropagation()}>
               <button className="v4-modal__close" onClick={closeModal} aria-label="Close">✕</button>
               <h2 className="v4-modal__title">{modalProject}</h2>
               {modalProject === 'Instagram Wrapped'
