@@ -127,12 +127,8 @@
 /* ── Solution overlay ── */
 .cs-hero-image--solution { border-radius: 18px; }
 
-/* Intro video: scaled with the content column (680 → 740px wide), so
-   400px → 486px keeps its proportions; grows with --bigscreen-zoom too. */
-.cs-hero-image--intro { height: calc(486px * var(--bigscreen-zoom)); }
-@media (max-width: 640px) {
-  .cs-hero-image--intro { height: 400px; }
-}
+/* Intro video: matches the thumbnail video so nothing is cropped. */
+.cs-hero-image--intro { height: auto; aspect-ratio: 1132 / 758; }
 
 .cs-solution-overlay {
   position: absolute;
@@ -220,22 +216,6 @@
 }
 
 /* ── Phone mockup video ── */
-.cs-phone-wrap {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  height: 90%;
-  overflow: hidden;
-  border-radius: 10% 10% 12% 12%;
-}
-
-.cs-phone-video {
-  height: 100%;
-  width: auto;
-  display: block;
-}
-
 /* ── Meta row ── */
 .cs-meta {
   display: flex;
