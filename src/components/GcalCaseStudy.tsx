@@ -1,15 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react'
 import step5Img from '../assets/gcal/step5-autobook.png'
-import pollingPlaceholder from '../assets/Polling selected (1).png'
 import { useSections } from '../contexts/NavSidebarContext'
 import Reveal from './Reveal'
 import iconEmoji   from '../assets/v3/icon-emoji.svg'
 import iconClock   from '../assets/v3/icon-clock.svg'
 import iconUsers   from '../assets/v3/icon-users.svg'
 import iconSpanner from '../assets/v3/icon-spanner.svg'
+// Intro video: same clip as the work page thumbnail.
+import overviewVideo from '../assets/v4/gcal-thumbnail.mp4'
 // Web-encoded clips cut from 'Gcal polling demo.mp4' (36 MB original): 1440px,
 // no audio, faststart — each step gets its own short loop instead of seeking.
-import overviewVideo from '../assets/gcal/polling-overview.mp4'
 import step1Video    from '../assets/gcal/polling-step1.mp4'
 import step2Video    from '../assets/gcal/polling-step2.mp4'
 import step3Video    from '../assets/gcal/polling-step3.mp4'
@@ -207,7 +207,6 @@ export default function GcalCaseStudy() {
               <div className="gc-overview">
                 {!videoReady && (
                   <div className="gc-overview__placeholder">
-                    <img src={pollingPlaceholder} alt="" className="gc-overview__placeholder-img" />
                     <div className="gc-overview__spinner" />
                   </div>
                 )}

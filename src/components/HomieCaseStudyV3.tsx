@@ -6,7 +6,8 @@ import iconEmoji from '../assets/v3/icon-emoji.svg'
 import iconClock from '../assets/v3/icon-clock.svg'
 import iconUsers from '../assets/v3/icon-users.svg'
 import iconSpanner from '../assets/v3/icon-spanner.svg'
-import appShowcase from '../assets/v3/homie/app-showcase.png'
+// Intro video: same clip as the work page thumbnail.
+import homieIntro from '../assets/v4/homie-thumbnail.mp4'
 import homieOnboarding  from '../assets/Homie-onboarding.mp4'
 import homieDashboard   from '../assets/Homie-dashboard.mp4'
 import homieShoping     from '../assets/Homie-Shopping.mp4'
@@ -67,10 +68,7 @@ function HomieCaseStudyV3() {
           <section id="intro" className="cs-section">
             <Reveal instant>
               <div className="cs-hero-image cs-hero-image--intro">
-                <img src={appShowcase} alt="Homie app showcase" className="cs-hero-image__bg" />
-                <div className="cs-phone-wrap">
-                  <video src={homieOnboarding} autoPlay muted loop playsInline className="cs-phone-video" />
-                </div>
+                <video src={homieIntro} autoPlay muted loop playsInline preload="auto" className="cs-hero-image__bg" />
               </div>
             </Reveal>
 

@@ -91,8 +91,8 @@
 .gc-overview {
   position: relative;
   width: 100%;
-  /* Scaled with the content column (680 → 740px wide): 400px → 486px. */
-  height: calc(486px * var(--bigscreen-zoom));
+  /* Matches the thumbnail video so nothing is cropped. */
+  aspect-ratio: 1132 / 758;
   border-radius: 12px;
   overflow: hidden;
   flex-shrink: 0;
@@ -112,15 +112,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.gc-overview__placeholder-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(2px) brightness(0.7);
+  background: #b5b5b5;
 }
 
 .gc-overview__spinner {
@@ -554,9 +546,6 @@
   .gc-step-media-wrap--wide,
   .gc-step-row__media {
     width: 100%;
-  }
-  .gc-overview {
-    height: 220px;
   }
   .gc-table__row {
     flex-direction: column;
